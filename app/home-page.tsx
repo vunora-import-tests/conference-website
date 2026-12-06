@@ -17,6 +17,7 @@ import Gallery from '../components/Gallery/gallery';
 import { City, GalleryAlbum, Speaker as SpeakerType } from '../types/types';
 import { isExternalUrl, resolveCfpUrl } from '../utils/pretalx';
 import { cities, speakers } from '../config/conference-data';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../lib/vunora';
 
 interface HomePageProps {
   galleryCloudName: string;
@@ -29,6 +30,8 @@ export default function HomePage({
   galleryAlbums,
   galleryLimit,
 }: HomePageProps) {
+  const { data: cmsPage } = fetchPageClient('home', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const isTablet = useMediaQuery({ maxWidth: '1118px' });
   const [speakersList, setSpeakersList] = useState(speakers);
   const [currentCity, setCurrentCity] = useState<Partial<City>>({
@@ -65,7 +68,7 @@ export default function HomePage({
               <div className="text-center">
                 <div className="flex items-center justify-center">
                   <div className="text-lg sm:text-sm text-white font-semi-bold border-b-2 border-blue-400 mb-1">
-                    Speakers
+                    {f.home_page_text_2 ?? 'Speakers'}
                   </div>
                 </div>
               </div>
@@ -73,7 +76,7 @@ export default function HomePage({
                 typeStyle="heading-md"
                 className="text-gradient text-center lg:mt-10"
               >
-                Meet The Speakers
+                {f.home_page_text_3 ?? 'Meet The Speakers'}
               </Heading>
               <div className="max-w-3xl sm:w-full text-center">
                 <Paragraph
@@ -81,9 +84,7 @@ export default function HomePage({
                   className="mt-6"
                   textColor="text-gray-200"
                 >
-                  Discover the inspiring voices shaping our event, each bringing
-                  unique insights and expertise to the forefront of their
-                  respective fields.
+                  {f.home_page_text_4 ?? 'Discover the inspiring voices shaping our event, each bringing unique insights and expertise to the forefront of their respective fields.'}
                 </Paragraph>
               </div>
               <div className="lg:py-20 w-content-lg lg:w-full">
@@ -98,7 +99,7 @@ export default function HomePage({
                           handleSpeakers(city.name);
                         }}
                         getDisplayValue={(city) => city?.name}
-                        placeholder="Select a city"
+                        placeholder={f.home_page_dropdown_placeholder_1 ?? 'Select a city'}
                       />
                     </div>
                   ) : (
@@ -118,7 +119,7 @@ export default function HomePage({
                         >
                           <span className="transparent-bg "></span>
                           <span className="relative w-full  rounded transition-colors duration-300 ease-in-out group-hover:text-white">
-                            All
+                            {f.home_page_text_5 ?? 'All'}
                           </span>
                         </Button>
                         {cities.map((city) => {
@@ -191,10 +192,7 @@ export default function HomePage({
                         {typeof currentCity !== 'string' && currentCfpUrl ? (
                           <div>
                             <Paragraph className="text-gray-200">
-                              We are actively accepting speaker applications, and
-                              you can start your journey by clicking the button
-                              below. Join us on stage and share your valuable
-                              insights with our enthusiastic audience!
+                              {f.home_page_text_6 ?? 'We are actively accepting speaker applications, and you can start your journey by clicking the button below. Join us on stage and share your valuable insights with our enthusiastic audience!'}
                             </Paragraph>
                             <Link
                               className="flex justify-center"
@@ -213,7 +211,7 @@ export default function HomePage({
                               <Button
                                 type="button"
                                 className="mt-20 w-60 border border-gray"
-                                text="Apply as a speaker"
+                                text={f.home_page_button_text_1 ?? 'Apply as a speaker'}
                               />
                             </Link>
                           </div>
@@ -225,7 +223,7 @@ export default function HomePage({
                             >
                               {typeof currentCity !== 'string' &&
                                 currentCity.name}{' '}
-                              Speakers Coming Soon - Stay Tuned!
+                              {f.home_page_text_7 ?? 'Speakers Coming Soon - Stay Tuned!'}
                             </Heading>
                           </div>
                         )}
@@ -245,13 +243,13 @@ export default function HomePage({
             className="container flex flex-col items-center justify-center pb-20"
           >
             <div className="text-lg sm:text-sm text-white font-semibold border-b-2 border-blue-400 mb-1">
-              Gallery
+              {f.home_page_text_1 ?? 'Gallery'}
             </div>
             <Heading
               typeStyle="heading-md"
               className="text-gradient text-center lg:mt-10"
             >
-              Moments from AsyncAPI Conf
+              {f.home_page_text_8 ?? 'Moments from AsyncAPI Conf'}
             </Heading>
             <div className="max-w-3xl sm:w-full text-center">
               <Paragraph
@@ -259,8 +257,7 @@ export default function HomePage({
                 className="mt-6"
                 textColor="text-gray-200"
               >
-                A look back at the talks, workshops and people from our recent
-                conferences.
+                {f.home_page_text_9 ?? 'A look back at the talks, workshops and people from our recent conferences.'}
               </Paragraph>
             </div>
             <div className="mt-16 w-content-lg lg:w-full">
@@ -275,7 +272,7 @@ export default function HomePage({
               data-test="gallery-teaser-see-all"
               className="gradient-bg mt-12 flex h-14 items-center justify-center rounded-md px-8 text-white"
             >
-              See all photos
+              {f.home_page_text_10 ?? 'See all photos'}
             </Link>
           </div>
         )}
@@ -285,7 +282,7 @@ export default function HomePage({
           className="flex items-center flex-col justify-center pt-20 pb-10 lg:pt-0 w-full overflow-x-clip"
         >
           <div className="text-lg sm:text-sm text-white font-semibold border-b-2 border-blue-400 mb-1">
-            Tickets
+            {f.home_page_text_11 ?? 'Tickets'}
           </div>
 
           <div
@@ -296,7 +293,7 @@ export default function HomePage({
               typeStyle="heading-md"
               className="text-gradient text-center lg:mt-10"
             >
-              Get Tickets
+              {f.home_page_text_12 ?? 'Get Tickets'}
             </Heading>
             <div className="max-w-3xl w-full text-center">
               <Paragraph
@@ -304,8 +301,7 @@ export default function HomePage({
                 className="mt-6"
                 textColor="text-gray-200"
               >
-                Experience the Future of Asynchronous Communication: Get Tickets for
-                the AsyncAPI Conference!
+                {f.home_page_text_13 ?? 'Experience the Future of Asynchronous Communication: Get Tickets for the AsyncAPI Conference!'}
               </Paragraph>
             </div>
           </div>

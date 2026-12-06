@@ -9,6 +9,7 @@ import Cancel from '../illustration/cancel';
 import { GalleryItem } from '../../types/types';
 import { cloudinaryUrl } from '../../utils/cloudinary';
 import { BLUR_DATA_URL } from '../../utils/image-blur';
+import { fetchSharedBlock, useSharedFields } from '../../lib/vunora';
 
 const LIGHTBOX_WIDTH = 1920;
 const CONTROL_CLASSES =
@@ -29,6 +30,8 @@ function Lightbox({
   onNavigate,
   onClose,
 }: LightboxProps): JSX.Element {
+  const sb = fetchSharedBlock('39b034cf71250d8d');
+  const f = useSharedFields(sb.data);
   const dialogRef = useRef<HTMLDivElement>(null);
   const item = items[index];
   const hasMultiple = items.length > 1;
@@ -90,7 +93,7 @@ function Lightbox({
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-label="Photo viewer"
+      aria-label={f.div_aria_label_1 ?? 'Photo viewer'}
       data-test="gallery-lightbox"
       className="fixed inset-0 z-modal flex flex-col items-center justify-center bg-black/90 p-4"
       onClick={onClose}
@@ -98,7 +101,7 @@ function Lightbox({
       <Button
         type="button"
         variant="icon"
-        ariaLabel="Close photo viewer"
+        ariaLabel={f.button_aria_label_1 ?? 'Close photo viewer'}
         test="gallery-lightbox-close"
         className={`${CONTROL_CLASSES} top-4 right-4`}
         onClick={onClose}
@@ -111,7 +114,7 @@ function Lightbox({
           <Button
             type="button"
             variant="icon"
-            ariaLabel="Previous photo"
+            ariaLabel={f.button_aria_label_2 ?? 'Previous photo'}
             test="gallery-lightbox-previous"
             className={`${CONTROL_CLASSES} left-4 top-1/2 -translate-y-1/2`}
             onClick={(e) => {
@@ -124,7 +127,7 @@ function Lightbox({
           <Button
             type="button"
             variant="icon"
-            ariaLabel="Next photo"
+            ariaLabel={f.button_aria_label_3 ?? 'Next photo'}
             test="gallery-lightbox-next"
             className={`${CONTROL_CLASSES} right-4 top-1/2 -translate-y-1/2`}
             onClick={(e) => {

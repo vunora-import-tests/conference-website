@@ -2,12 +2,15 @@ import React, { JSX } from 'react';
 import Button from '../../Buttons/button';
 import { CfpStepProps } from '../../../types/types';
 import { cities } from '../../../config/conference-data';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../../lib/vunora';
 
 function StepTwoRegistration({
   setStep,
   setForm,
   data,
 }: CfpStepProps): JSX.Element {
+  const { data: cmsPage } = fetchPageClient('register-2026', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const company = data.company || '';
   const role = data.role || '';
   const preferredCity = data.preferredCity || '';
@@ -17,10 +20,10 @@ function StepTwoRegistration({
         id="step-two-heading"
         className="text-white font-bold text-4xl lg:text-3xl"
       >
-        Event Details
+        {f.step_two_heading_1 ?? 'Event Details'}
       </h1>
       <p className="text-dark-600 border-b border-dark-700 pb-2 mb-2">
-        Tell us how you&apos;ll attend so we can reserve your place.
+        {f.step_two_para_1 ?? 'Tell us how you\'ll attend so we can reserve your place.'}
       </p>
       <div
         className="space-y-2 last:space-y-6"
@@ -29,7 +32,7 @@ function StepTwoRegistration({
       >
         <div className="space-y-1">
           <label htmlFor="company" className="text-dark-600 text-lg">
-            Company
+            {f.step_two_text_1 ?? 'Company'}
           </label>
           <input
             id="company"
@@ -43,7 +46,7 @@ function StepTwoRegistration({
         </div>
         <div className="space-y-1">
           <label htmlFor="role" className="text-dark-600 text-lg block">
-            Role
+            {f.step_two_text_2 ?? 'Role'}
           </label>
           <input
             id="role"
@@ -60,7 +63,7 @@ function StepTwoRegistration({
             htmlFor="preferredCity"
             className="text-dark-600 text-lg block"
           >
-            Preferred city <span className="text-red-500">*</span>
+            {f.step_two_text_3 ?? 'Preferred city'} <span className="text-red-500">*</span>
           </label>
           <select
             id="preferredCity"
@@ -73,7 +76,7 @@ function StepTwoRegistration({
             data-test="reg-step-two-city"
           >
             <option value="" disabled>
-              Select
+              {f.step_two_text_4 ?? 'Select'}
             </option>
             {cities.map((c) => (
               <option key={c.name} value={c.name}>
@@ -88,12 +91,12 @@ function StepTwoRegistration({
             onClick={() => setStep(null, 1)}
             className="flex-1"
           >
-            Back
+            {f.step_two_button_label_1 ?? 'Back'}
           </Button>
 
           {/* Next */}
           <Button type="submit" className="flex-1" test="reg-step-three-next">
-            Next
+            {f.step_two_button_label_2 ?? 'Next'}
           </Button>
         </div>
       </div>

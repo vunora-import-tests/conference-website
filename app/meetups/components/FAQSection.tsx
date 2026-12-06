@@ -1,6 +1,7 @@
 import { motion, Variants } from 'framer-motion';
 import Heading from '../../../components/Typography/heading';
 import Accordion from '../../../components/Accordion/Accordion';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../../lib/vunora';
 
 interface FAQSectionProps {
   faqs: Array<{ q: string; a: string }>;
@@ -13,6 +14,8 @@ export default function FAQSection({
   containerVariants,
   itemVariants,
 }: FAQSectionProps) {
+  const { data: cmsPage } = fetchPageClient('meetups', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   return (
     <div className="my-20 lg:my-16 sm:my-4 sm:mb-20">
       <motion.div
@@ -27,7 +30,7 @@ export default function FAQSection({
             className="text-center text-5xl font-extrabold text-white lg:text-4xl sm:text-3xl"
             level="h1"
           >
-            FAQs About Hosting & Attending
+            {f.faq_section_text_1 ?? 'FAQs About Hosting & Attending'}
           </Heading>
           <div className="mt-12 w-full max-w-5xl sm:mt-8">
             <Accordion faq={faqs} />

@@ -8,6 +8,7 @@ import Lightbox from './lightbox';
 import { GalleryAlbum, GalleryItem } from '../../types/types';
 import { cloudinaryUrl } from '../../utils/cloudinary';
 import { BLUR_DATA_URL } from '../../utils/image-blur';
+import { fetchSharedBlock, useSharedFields } from '../../lib/vunora';
 
 const PAGE_SIZE = 7;
 const ALL_ALBUMS = 'all';
@@ -21,6 +22,8 @@ interface GalleryProps {
 }
 
 function Gallery({ cloudName, albums, limit }: GalleryProps): JSX.Element {
+  const sb = fetchSharedBlock('f2500c5db2245dd8');
+  const f = useSharedFields(sb.data);
   const [activeAlbum, setActiveAlbum] = useState<string>(ALL_ALBUMS);
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -47,7 +50,7 @@ function Gallery({ cloudName, albums, limit }: GalleryProps): JSX.Element {
     return (
       <div data-test="gallery-empty" className="text-center">
         <Paragraph>
-          Photos from our past conferences are on their way. Check back soon.
+          {f.text_1 ?? 'Photos from our past conferences are on their way. Check back soon.'}
         </Paragraph>
       </div>
     );

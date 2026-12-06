@@ -4,8 +4,11 @@ import Heading from '../Typography/heading';
 import Paragraph from '../Typography/paragraph';
 import Button from '../Buttons/button';
 import Download from '../illustration/download';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../lib/vunora';
 
 function About(): JSX.Element {
+  const { data: cmsPage } = fetchPageClient('home', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   return (
     <div
       className="p-24 lg:pt-8 container flex items-center justify-center w-full"
@@ -16,30 +19,25 @@ function About(): JSX.Element {
         <div className="w-content-xs ml-10 lg:ml-0 lg:w-full lg:text-center">
           <div className="flex items-center lg:justify-center">
             <div className="text-lg sm:text-sm text-white font-semi-bold border-b-2 border-blue-400 mb-1">
-              About The Event
+              {f.about_text_1 ?? 'About The Event'}
             </div>
           </div>
           <Heading typeStyle="heading-md" className="text-gradient lg:mt-10">
-            AsyncAPI Conference
+            {f.about_text_2 ?? 'AsyncAPI Conference'}
           </Heading>
           <Paragraph
             typeStyle="body-lg"
             className="mt-6"
             textColor="text-gray-200"
           >
-            The AsyncAPI Conference is an official event created by the AsyncAPI
-            Initiative. This conference is aimed primarily at the community to
-            share and exchange experiences between existing users and new
-            members. We plan to integrate new members into the community and
-            expand their knowledge about the project.
+            {f.about_text_3 ?? 'The AsyncAPI Conference is an official event created by the AsyncAPI Initiative. This conference is aimed primarily at the community to share and exchange experiences between existing users and new members. We plan to integrate new members into the community and expand their knowledge about the project.'}
           </Paragraph>
           <Paragraph
             typeStyle="body-lg"
             className="mt-6"
             textColor="text-gray-200"
           >
-            We are currently looking for sponsors, for more details please read
-            our Sponsorship Prospectus.
+            {f.about_text_4 ?? 'We are currently looking for sponsors, for more details please read our Sponsorship Prospectus.'}
           </Paragraph>
           <div
             className="mt-10 flex gap-4 sm:flex-col lg:justify-center"
@@ -47,26 +45,26 @@ function About(): JSX.Element {
           >
             <a
               className="flex justify-center"
-              href="https://opencollective.com/asyncapi/events/asyncapi-conference-e9fd5b06"
+              href={f.about_link_href_1 ?? 'https://opencollective.com/asyncapi/events/asyncapi-conference-e9fd5b06'}
               target="_blank"
               rel="noreferrer"
             >
               <Button
                 type="button"
                 className="w-50"
-                text="Become a sponsor now"
+                text={f.about_button_text_1 ?? 'Become a sponsor now'}
               />
             </a>
             <a
               className="flex justify-center "
-              href="/pdf/conf-2026.pdf"
+              href={f.about_link_href_2 ?? '/pdf/conf-2026.pdf'}
               download={`conf ${new Date().getFullYear()}.pdf`}
             >
               <Button
                 type="button"
                 outline={true}
                 className="w-60 border"
-                text="Sponsorship prospectus"
+                text={f.about_button_text_2 ?? 'Sponsorship prospectus'}
                 icon={<Download />}
                 iconPosition="left"
               />

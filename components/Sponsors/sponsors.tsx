@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { EventSponsor } from '../../types/types';
 import { BLUR_DATA_URL } from '../../utils/image-blur';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../lib/vunora';
 
 interface ISponsors {
   eventSponsors: EventSponsor[];
@@ -12,6 +13,8 @@ interface ISponsors {
 }
 
 function Sponsors({ eventSponsors, financialSponsor }: ISponsors) {
+  const { data: cmsPage } = fetchPageClient('home', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   return (
     <div className="sponsor-bg text-center" data-test="sponsor-section">
       <div className="container mx-auto px-4 py-20 sm:py-12">
@@ -20,9 +23,7 @@ function Sponsors({ eventSponsors, financialSponsor }: ISponsors) {
             className="text-lg leading-relaxed sm:text-base"
             textColor="text-white"
           >
-            Elevating the future of APIs. Our valued partners and sponsors play
-            a pivotal role in bringing our vision to life. With their support,
-            we orchestrate an unforgettable celebration.
+            {f.sponsors_text_1 ?? 'Elevating the future of APIs. Our valued partners and sponsors play a pivotal role in bringing our vision to life. With their support, we orchestrate an unforgettable celebration.'}
           </Paragraph>
         </div>
 
@@ -32,7 +33,7 @@ function Sponsors({ eventSponsors, financialSponsor }: ISponsors) {
             typeStyle="heading-md"
             className="text-white mb-12 sm:text-2xl sm:mb-8"
           >
-            Host Sponsor
+            {f.sponsors_text_2 ?? 'Host Sponsor'}
           </Heading>
           <div className="flex justify-center items-center gap-12 flex-wrap sm:gap-8">
             {eventSponsors &&
@@ -70,7 +71,7 @@ function Sponsors({ eventSponsors, financialSponsor }: ISponsors) {
               typeStyle="heading-md"
               className="text-white mb-12 sm:text-2xl sm:mb-8"
             >
-              Financial Sponsor
+              {f.sponsors_text_3 ?? 'Financial Sponsor'}
             </Heading>
             <div className="flex items-center justify-center gap-12 flex-wrap sm:gap-8">
               {financialSponsor.map((sponsor: EventSponsor) => (

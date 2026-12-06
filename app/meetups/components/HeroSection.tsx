@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Heading from '../../../components/Typography/heading';
 import Paragraph from '../../../components/Typography/paragraph';
 import Button from '../../../components/Buttons/button';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../../lib/vunora';
 
 interface HeroSectionProps {
   containerVariants: Variants;
@@ -13,6 +14,8 @@ export default function HeroSection({
   containerVariants,
   itemVariants,
 }: HeroSectionProps) {
+  const { data: cmsPage } = fetchPageClient('meetups', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   return (
     <motion.div
       className="container mt-36 justify-center sm:py-6"
@@ -30,13 +33,13 @@ export default function HeroSection({
             className="text-white font-extrabold lg:text-6xl sm:text-4xl"
             level="h1"
           >
-            Driving
+            {f.hero_section_text_1 ?? 'Driving'}
           </Heading>
           <Heading
             className="ml-2 font-extrabold text-gradient lg:text-6xl sm:ml-0 sm:text-4xl"
             level="h1"
           >
-            Innovation
+            {f.hero_section_text_2 ?? 'Innovation'}
           </Heading>
         </motion.div>
         <motion.div variants={itemVariants}>
@@ -44,7 +47,7 @@ export default function HeroSection({
             className="text-7xl text-white font-extrabold lg:text-6xl sm:text-4xl"
             level="h1"
           >
-            Through Open Collaboration
+            {f.hero_section_text_3 ?? 'Through Open Collaboration'}
           </Heading>
         </motion.div>
         <motion.div variants={itemVariants}>
@@ -52,8 +55,7 @@ export default function HeroSection({
             className="mt-4 w-full max-w-content-xs sm:max-w-full"
             textColor="text-gray-300"
           >
-            Connect with the AsyncAPI community through local and virtual
-            meetups.
+            {f.hero_section_text_4 ?? 'Connect with the AsyncAPI community through local and virtual meetups.'}
           </Paragraph>
         </motion.div>
         <motion.div variants={itemVariants}>
@@ -63,7 +65,7 @@ export default function HeroSection({
               type="button"
             >
               <div className="flex items-center justify-center">
-                Find a Meetup Near You
+                {f.hero_section_text_5 ?? 'Find a Meetup Near You'}
               </div>
             </Button>
           </Link>
