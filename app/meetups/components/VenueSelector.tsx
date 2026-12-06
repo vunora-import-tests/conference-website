@@ -5,6 +5,7 @@ import Button from '../../../components/Buttons/button';
 import Arrow from '../../../components/illustration/arrow';
 import { Venue } from '../types';
 import { MEETUP_GUIDELINES_URL } from '../constants';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../../lib/vunora';
 
 interface VenueSelectorProps {
   venues: Venue[];
@@ -21,6 +22,8 @@ function VenueSelector({
   containerVariants,
   itemVariants,
 }: VenueSelectorProps) {
+  const { data: cmsPage } = fetchPageClient('meetups', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   return (
     <motion.div
       className="container pt-20 flex justify-center px-4 text-center lg:-mt-20 sm:mt-20"
@@ -33,13 +36,12 @@ function VenueSelector({
       <div className="w-full max-w-5xl">
         <motion.div variants={itemVariants}>
           <Heading className="font-extrabold text-white" level="h1">
-            Find a Meetup Near You
+            {f.venue_selector_text_1 ?? 'Find a Meetup Near You'}
           </Heading>
         </motion.div>
         <motion.div variants={itemVariants}>
           <Paragraph className="mt-4 text-gray-300">
-            Spots are limited and filling quickly. Find your city below and
-            RSVP before they&apos;re gone.
+            {f.venue_selector_text_2 ?? 'Spots are limited and filling quickly. Find your city below and RSVP before they\'re gone.'}
           </Paragraph>
         </motion.div>
 
@@ -107,7 +109,7 @@ function VenueSelector({
                 </div>
               ) : (
                 <Paragraph className="text-gray-300 text-center">
-                  No meetups in this country yet. Stay tuned!
+                  {f.venue_selector_text_3 ?? 'No meetups in this country yet. Stay tuned!'}
                 </Paragraph>
               )}
             </motion.div>
@@ -115,14 +117,14 @@ function VenueSelector({
         </AnimatePresence>
         <motion.div variants={itemVariants}>
           <Paragraph className="mt-10" typeStyle="body-md">
-            Please be sure to read and understand our Terms & Conditions for{' '}
+            {f.venue_selector_text_4 ?? 'Please be sure to read and understand our Terms & Conditions for'}{' '}
             <a
               href={MEETUP_GUIDELINES_URL}
               className="text-blue-400"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Hosts.
+              {f.venue_selector_link_label_1 ?? 'Hosts.'}
             </a>
           </Paragraph>
         </motion.div>

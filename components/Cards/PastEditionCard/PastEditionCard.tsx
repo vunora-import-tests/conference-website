@@ -2,12 +2,15 @@ import React, { JSX } from 'react';
 import Image from 'next/image';
 import ILink from '../../illustration/link';
 import { BLUR_DATA_URL } from '../../../utils/image-blur';
+import { fetchPage, readFields } from '../../../lib/vunora';
 
 interface PastEditonCardProp {
   url: string;
 }
 
-const PastEditonCard = ({ url }: PastEditonCardProp): JSX.Element => {
+const PastEditonCard = async ({ url }: PastEditonCardProp): Promise<JSX.Element> => {
+  const { data: cmsPage } = await fetchPage('editions');
+  const f = readFields(cmsPage);
   const year = url.split('.')[1];
   return (
     <div className="bg-white bg-opacity-10 backdrop-blur-lg bg-clip-padding shadow-lg p-4 w-full mx-auto border-2 border-white/40 rounded-xl transition-all hover:scale-105">
@@ -20,7 +23,7 @@ const PastEditonCard = ({ url }: PastEditonCardProp): JSX.Element => {
             target="_blank"
             className="flex hover:scale-95 transition items-center justify-center"
           >
-            <p className="mr-2 text-white text-sm">View Website</p>
+            <p className="mr-2 text-white text-sm">{f.past_edition_card_para_1 ?? 'View Website'}</p>
             <ILink className="w-5" fill="white" />
           </a>
         </div>

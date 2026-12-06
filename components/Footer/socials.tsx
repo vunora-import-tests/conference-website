@@ -3,51 +3,54 @@ import LinkedIn from '../illustration/Socials/LinkedIn';
 import Github from '../illustration/Socials/Github';
 import X from '../illustration/Socials/X';
 import Youtube from '../illustration/Socials/Youtube';
+import { fetchSharedBlock, useSharedFields } from '../../lib/vunora';
 
-const socials = [
+
+function Socials(): JSX.Element {
+  const sb = fetchSharedBlock('538beec1c5075bd3');
+  const f = useSharedFields(sb.data);
+  const socials = [
   {
-    name: 'LinkedIn',
+    name: (f.text_1 ?? 'LinkedIn'),
     href: 'https://www.linkedin.com/company/asyncapi',
     icon: LinkedIn,
-    iconHoverClass: 'hover:bg-social-linkedin hover:text-white',
-    tooltipHoverClass: 'group-hover:bg-social-linkedin',
-    itemTest: 'footer-icon-linkedin',
-    linkTest: 'footer-Linkedin',
-    tooltipTest: 'footer-tooltip-linkedin',
+    iconHoverClass: (f.text_2 ?? 'hover:bg-social-linkedin hover:text-white'),
+    tooltipHoverClass: (f.text_3 ?? 'group-hover:bg-social-linkedin'),
+    itemTest: (f.text_4 ?? 'footer-icon-linkedin'),
+    linkTest: (f.text_5 ?? 'footer-Linkedin'),
+    tooltipTest: (f.text_6 ?? 'footer-tooltip-linkedin'),
   },
   {
-    name: 'GitHub',
+    name: (f.text_7 ?? 'GitHub'),
     href: 'https://github.com/asyncapi',
     icon: Github,
     iconHoverClass: 'hover:bg-charcoal hover:text-white',
     tooltipHoverClass: 'group-hover:bg-charcoal',
-    itemTest: 'footer-icon-github',
-    linkTest: 'footer-Github',
-    tooltipTest: 'footer-tooltip-github',
+    itemTest: (f.text_10 ?? 'footer-icon-github'),
+    linkTest: (f.text_11 ?? 'footer-Github'),
+    tooltipTest: (f.text_12 ?? 'footer-tooltip-github'),
   },
   {
-    name: 'Twitter',
+    name: (f.text_13 ?? 'Twitter'),
     href: 'https://x.com/asyncapispec',
     icon: X,
     iconHoverClass: 'hover:bg-charcoal hover:text-white',
     tooltipHoverClass: 'group-hover:bg-charcoal',
-    itemTest: 'footer-icon-twitter',
-    linkTest: 'footer-Twitter(X)',
-    tooltipTest: 'footer-tooltip-twitter',
+    itemTest: (f.text_16 ?? 'footer-icon-twitter'),
+    linkTest: (f.text_17 ?? 'footer-Twitter(X)'),
+    tooltipTest: (f.text_18 ?? 'footer-tooltip-twitter'),
   },
   {
-    name: 'YouTube',
+    name: (f.text_19 ?? 'YouTube'),
     href: 'https://www.youtube.com/asyncapi',
     icon: Youtube,
-    iconHoverClass: 'hover:bg-social-youtube hover:text-white',
-    tooltipHoverClass: 'group-hover:bg-social-youtube',
-    itemTest: 'footer-icon-youtube',
-    linkTest: 'footer-youtube',
-    tooltipTest: 'footer-tooltip-youtube',
+    iconHoverClass: (f.text_20 ?? 'hover:bg-social-youtube hover:text-white'),
+    tooltipHoverClass: (f.text_21 ?? 'group-hover:bg-social-youtube'),
+    itemTest: (f.text_22 ?? 'footer-icon-youtube'),
+    linkTest: (f.text_23 ?? 'footer-youtube'),
+    tooltipTest: (f.text_24 ?? 'footer-tooltip-youtube'),
   },
 ];
-
-function Socials(): JSX.Element {
   return (
     <ul className="inline-flex list-none justify-center space-x-2" data-test="social-wrapper">
       {socials.map(

@@ -3,6 +3,7 @@ import Button from '../../Buttons/button';
 import Arrows from '../../illustration/arrows';
 import TicketIcon from '../../illustration/ticket';
 import { Ticket as ITicket } from '../../../types/types';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../../lib/vunora';
 
 interface TicketCardProps {
   availableTickets: ITicket[];
@@ -21,6 +22,8 @@ const TicketCard = ({
   prevTicket,
   today,
 }: TicketCardProps): JSX.Element => {
+  const { data: cmsPage } = fetchPageClient('home', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   return (
     <div className="relative mx-auto max-w-2xl p-6 sm:overflow-x-clip sm:px-2">
       <div className="absolute left-0 right-0 top-1/2 z-20 flex -translate-y-1/2 justify-between px-2 sm:px-0">
@@ -28,7 +31,7 @@ const TicketCard = ({
           type="button"
           onClick={prevTicket}
           className="h-11 w-11 border border-white/20 bg-[#382855] p-0 shadow-lg shadow-black/20 transition-colors hover:bg-[#49346d] !justify-center"
-          aria-label="Previous ticket"
+          aria-label={f.ticket_card_button_aria_label_1 ?? 'Previous ticket'}
           outline={true}
           icon={<Arrows direction="left" className="h-6 w-6" fill="#ffffff" />}
           iconPosition="left"
@@ -38,7 +41,7 @@ const TicketCard = ({
           type="button"
           onClick={nextTicket}
           className="h-11 w-11 border border-white/20 bg-[#382855] p-0 shadow-lg shadow-black/20 transition-colors hover:bg-[#49346d] !justify-center"
-          aria-label="Next ticket"
+          aria-label={f.ticket_card_button_aria_label_2 ?? 'Next ticket'}
           outline={true}
           icon={<Arrows direction="right" className="h-6 w-6" fill="#ffffff" />}
           iconPosition="left"
@@ -90,7 +93,7 @@ const TicketCard = ({
                   <div className="flex items-start justify-between gap-4 sm:flex-col">
                     <div>
                       <p className="text-sm font-medium uppercase text-cyan-200">
-                        Conference pass
+                        {f.ticket_card_para_1 ?? 'Conference pass'}
                       </p>
                       <h3 className="mt-2 text-2xl font-semibold text-white">
                         {ticket.type}
@@ -106,7 +109,7 @@ const TicketCard = ({
                           : 'border-cyan-300/50 bg-cyan-300/10 text-cyan-100'
                       }`}
                     >
-                      {isEnded ? 'Closed' : ticket.status}
+                      {isEnded ? (f.ticket_card_text_1 ?? 'Closed') : ticket.status}
                     </div>
                   </div>
 
@@ -114,7 +117,7 @@ const TicketCard = ({
                     <span className="text-4xl font-bold text-white">
                       ${ticket.price}
                     </span>
-                    <span className="ml-2 pb-1 text-gray-300">/person</span>
+                    <span className="ml-2 pb-1 text-gray-300">{f.ticket_card_text_2 ?? '/person'}</span>
                   </div>
 
                   <ul className="mt-6 grid flex-grow gap-3">
@@ -134,7 +137,7 @@ const TicketCard = ({
                         <Button
                           type="button"
                           className="w-full"
-                          text="Get a Free Ticket"
+                          text={f.ticket_card_button_text_1 ?? 'Get a Free Ticket'}
                         />
                       </a>
                     ) : (
@@ -144,7 +147,7 @@ const TicketCard = ({
                         outline={true}
                         className="w-full border border-white/20 bg-[#34234f] text-gray-200"
                       >
-                        {isEnded ? 'Event Closed' : 'Get a Ticket'}
+                        {isEnded ? (f.ticket_card_button_label_1 ?? 'Event Closed') : (f.ticket_card_button_label_2 ?? 'Get a Ticket')}
                       </Button>
                     )}
                   </div>

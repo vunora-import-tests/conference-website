@@ -10,8 +10,11 @@ import {
   getVenueDisplayName,
   getVenuePageUrl,
 } from '../../utils/open-cfp';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../lib/vunora';
 
 function SubmitTalkDropdown(): JSX.Element | null {
+  const { data: cmsPage } = fetchPageClient('home', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const openVenues = getOpenCfpVenues(cities);
   const [show, setShow] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -46,7 +49,7 @@ function SubmitTalkDropdown(): JSX.Element | null {
         onClick={() => setShow((isOpen) => !isOpen)}
         text={
           <span className="flex items-center justify-center gap-2">
-            Submit a Talk
+            {f.submit_talk_dropdown_text_1 ?? 'Submit a Talk'}
             <DropdownIcon
               fill="white"
               className={`transition-transform duration-300 ${
