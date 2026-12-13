@@ -39,7 +39,7 @@ const VUNORA_BUILD_RETRY_PAUSE_MS = 1000
 function vunoraBuilding(): boolean {
   if (typeof window !== 'undefined') return false
   const proc = (globalThis as { process?: { env?: { [name: string]: string | undefined } } }).process
-  return proc?.env?.NEXT_PHASE === 'phase-production-build'
+  return proc?.env?.['NEXT_PHASE'] === 'phase-production-build'
 }
 
 /** The read a build log line names: its route, and the block key, slug and locale it asked for. */
