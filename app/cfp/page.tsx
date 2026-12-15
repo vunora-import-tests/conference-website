@@ -8,6 +8,7 @@ import { isCfpDeadlinePassed } from '../../utils/cfp-deadline';
 import { isExternalUrl, resolveCfpUrl } from '../../utils/pretalx';
 import { cities } from '../../config/conference-data';
 import { fetchPage, readFields, VunoraSections, type VunoraSectionMap } from '../../lib/vunora';
+import { cookies } from 'next/headers';
 
 type CfpCity = City & {
   cfpDeadlinePassed: boolean;
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CfpPage() {
-  const { data: cmsPage } = await fetchPage('cfp');
+  const { data: cmsPage } = await fetchPage('cfp', undefined, ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
   const f = readFields(cmsPage);
   const openCfps: CfpCity[] = cities.reduce<CfpCity[]>((acc, city) => {
     const cfpUrl = resolveCfpUrl(city.cfp);

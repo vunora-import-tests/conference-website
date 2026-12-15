@@ -109,7 +109,7 @@ const TicketCard = ({
                           : 'border-cyan-300/50 bg-cyan-300/10 text-cyan-100'
                       }`}
                     >
-                      {isEnded ? (f.ticket_card_text_1 ?? 'Closed') : ticket.status}
+                      {isEnded ? ('Closed') : ticket.status}
                     </div>
                   </div>
 
@@ -147,7 +147,7 @@ const TicketCard = ({
                         outline={true}
                         className="w-full border border-white/20 bg-[#34234f] text-gray-200"
                       >
-                        {isEnded ? (f.ticket_card_button_label_1 ?? 'Event Closed') : (f.ticket_card_button_label_2 ?? 'Get a Ticket')}
+                        {isEnded ? ('Event Closed') : ('Get a Ticket')}
                       </Button>
                     )}
                   </div>

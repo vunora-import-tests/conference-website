@@ -3,6 +3,7 @@ import Gallery from '../../components/Gallery/gallery';
 import Heading from '../../components/Typography/heading';
 import { fetchGallery } from '../../lib/gallery/cloudinary';
 import { fetchPage, readFields, VunoraSections, type VunoraSectionMap } from '../../lib/vunora';
+import { cookies } from 'next/headers';
 
 export const metadata: Metadata = {
   title: 'Gallery | AsyncAPI Conference',
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default async function GalleryPage() {
-  const { data: cmsPage } = await fetchPage('gallery');
+  const { data: cmsPage } = await fetchPage('gallery', undefined, ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
   const f = readFields(cmsPage);
   const { cloudName, albums } = await fetchGallery();
 

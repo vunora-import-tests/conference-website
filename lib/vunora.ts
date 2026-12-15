@@ -9,6 +9,21 @@ const BAKED_PUBLISHABLE_KEY = "vnr_pk_558bef5427c9842105a29b65996eac2342026b52d2
 const BAKED_SITE_URL = null
 const BAKED_CONSENT = null
 export const vunoraConsentSignal = (): string | null => BAKED_CONSENT
+interface VunoraProcessEnv {
+  NEXT_PUBLIC_VUNORA_ANALYTICS?: string | undefined
+  NEXT_PUBLIC_VUNORA_API_URL?: string | undefined
+  NEXT_PUBLIC_VUNORA_DASHBOARD_URL?: string | undefined
+  NEXT_PUBLIC_VUNORA_KEY?: string | undefined
+  NEXT_PUBLIC_VUNORA_SITE_URL?: string | undefined
+  NEXT_PUBLIC_VUNORA_WEBSITE_ID?: string | undefined
+  VUNORA_API_URL?: string | undefined
+  VUNORA_REVALIDATE_SECRET?: string | undefined
+}
+declare global {
+  namespace NodeJS {
+    interface ProcessEnv extends VunoraProcessEnv {}
+  }
+}
 const PUBLIC_API_URL = process.env.NEXT_PUBLIC_VUNORA_API_URL ?? BAKED_API_URL ?? undefined
 const API_URL = typeof window === 'undefined'
   ? process.env.VUNORA_API_URL ?? PUBLIC_API_URL
@@ -59,7 +74,7 @@ const VUNORA_BUILD_RETRY_PAUSE_MS = 1000
 function vunoraBuilding(): boolean {
   if (typeof window !== 'undefined') return false
   const proc = (globalThis as { process?: { env?: { [name: string]: string | undefined } } }).process
-  return proc?.env?.NEXT_PHASE === 'phase-production-build'
+  return proc?.env?.['NEXT_PHASE'] === 'phase-production-build'
 }
 
 function vunoraReadName(url: string): string {
@@ -160,7 +175,7 @@ function vunoraIsOutage(err: unknown): boolean {
 }
 
 export type VunoraPostsOptions = {
-  locale?: string
+  locale?: string | undefined
   limit?: number
   type?: string
   all?: boolean
@@ -474,7 +489,149 @@ export type VunoraPost = {
   [k: string]: unknown
 }
 
-type FieldProxy = { [k: string]: string | undefined }
+type FieldProxy = {
+  [k: string]: string | undefined
+  // This site's field names, so a read such as `f.heading_1` type-checks where the
+  // site's tsconfig sets noPropertyAccessFromIndexSignature.
+  about_button_text_1?: string
+  about_button_text_2?: string
+  about_link_href_1?: string
+  about_link_href_2?: string
+  about_text_1?: string
+  about_text_2?: string
+  about_text_3?: string
+  about_text_4?: string
+  announcement_link_href_1?: string
+  announcement_text_1?: string
+  button_aria_label_1?: string
+  button_aria_label_2?: string
+  button_aria_label_3?: string
+  button_text_1?: string
+  button_text_2?: string
+  div_aria_label_1?: string
+  dropdown_dropdown_placeholder_1?: string
+  faq_section_text_1?: string
+  header_button_text_1?: string
+  header_text_1?: string
+  header_text_2?: string
+  heading_1?: string
+  heading_2?: string
+  hero_section_text_1?: string
+  hero_section_text_2?: string
+  hero_section_text_3?: string
+  hero_section_text_4?: string
+  hero_section_text_5?: string
+  home_page_button_text_1?: string
+  home_page_dropdown_placeholder_1?: string
+  home_page_text_1?: string
+  home_page_text_10?: string
+  home_page_text_11?: string
+  home_page_text_12?: string
+  home_page_text_13?: string
+  home_page_text_2?: string
+  home_page_text_3?: string
+  home_page_text_4?: string
+  home_page_text_5?: string
+  home_page_text_6?: string
+  home_page_text_7?: string
+  home_page_text_8?: string
+  home_page_text_9?: string
+  horizontal_scroll_section_text_1?: string
+  hosting_steps_text_1?: string
+  hosting_steps_text_2?: string
+  image_alt_1?: string
+  link_href_1?: string
+  metadata_description_1?: string
+  metadata_title_1?: string
+  past_edition_card_para_1?: string
+  sponsors_text_1?: string
+  sponsors_text_2?: string
+  sponsors_text_3?: string
+  step_four_button_label_1?: string
+  step_four_button_label_2?: string
+  step_four_button_label_3?: string
+  step_four_button_label_4?: string
+  step_four_heading_1?: string
+  step_four_para_1?: string
+  step_four_text_1?: string
+  step_four_text_2?: string
+  step_one_button_label_1?: string
+  step_one_heading_1?: string
+  step_one_para_1?: string
+  step_one_text_1?: string
+  step_one_text_2?: string
+  step_three_button_label_1?: string
+  step_three_button_label_2?: string
+  step_three_heading_1?: string
+  step_three_link_aria_label_1?: string
+  step_three_link_href_1?: string
+  step_three_link_label_1?: string
+  step_three_para_1?: string
+  step_three_text_1?: string
+  step_three_text_2?: string
+  step_three_text_3?: string
+  step_three_text_4?: string
+  step_three_text_5?: string
+  step_three_text_6?: string
+  step_two_button_label_1?: string
+  step_two_button_label_2?: string
+  step_two_heading_1?: string
+  step_two_para_1?: string
+  step_two_text_1?: string
+  step_two_text_2?: string
+  step_two_text_3?: string
+  step_two_text_4?: string
+  submit_talk_dropdown_text_1?: string
+  subscription_button_text_1?: string
+  subscription_heading_1?: string
+  subscription_link_href_1?: string
+  text_1?: string
+  text_10?: string
+  text_11?: string
+  text_12?: string
+  text_13?: string
+  text_14?: string
+  text_15?: string
+  text_16?: string
+  text_17?: string
+  text_18?: string
+  text_19?: string
+  text_2?: string
+  text_20?: string
+  text_21?: string
+  text_22?: string
+  text_23?: string
+  text_24?: string
+  text_25?: string
+  text_26?: string
+  text_27?: string
+  text_28?: string
+  text_29?: string
+  text_3?: string
+  text_30?: string
+  text_31?: string
+  text_32?: string
+  text_33?: string
+  text_34?: string
+  text_35?: string
+  text_4?: string
+  text_5?: string
+  text_6?: string
+  text_7?: string
+  text_8?: string
+  text_9?: string
+  ticket_card_button_aria_label_1?: string
+  ticket_card_button_aria_label_2?: string
+  ticket_card_button_text_1?: string
+  ticket_card_para_1?: string
+  ticket_card_text_2?: string
+  venue_card_text_1?: string
+  venue_selector_link_label_1?: string
+  venue_selector_text_1?: string
+  venue_selector_text_2?: string
+  venue_selector_text_3?: string
+  venue_selector_text_4?: string
+}
 
 export type VunoraGlobal = {
   slug: string
@@ -497,7 +654,7 @@ export type VunoraSharedBlock = {
 export type VunoraSharedConsumerContext = {
   visitorId: string | null
   currentPath: string
-  locale?: string
+  locale?: string | undefined
   consumer?: {
     collection: 'pages' | 'posts'
     id: string | number
@@ -803,7 +960,7 @@ const useVunoraFieldLane: (prefix: string) => string =
 
 export function fetchGlobal(
   slug: string,
-  opts: { locale?: string } = {},
+  opts: { locale?: string | undefined } = {},
 ): { data: VunoraGlobal | null; settled: boolean } {
   const key = `${slug}:${opts.locale ?? 'default'}`
   if (!API_URL || vunoraOwnLanguage(opts.locale)) {
@@ -818,7 +975,7 @@ export function fetchGlobal(
 
 export function fetchSharedBlock(
   sharedKey: string,
-  opts: { locale?: string } = {},
+  opts: { locale?: string | undefined } = {},
 ): { data: VunoraSharedBlock | null } {
   const key = opts.locale ? `${sharedKey}:${opts.locale}` : sharedKey
   if (!API_URL || !WEBSITE_ID || vunoraOwnLanguage(opts.locale)) {
@@ -880,6 +1037,11 @@ export function fetchSiteFooter(): { data: VunoraSiteFooter | null } {
   return fetchSiteChrome<VunoraSiteFooter>('site-footer')
 }
 
+function vunoraElement(node: React.ReactNode): React.ReactElement | null {
+  if (node === null || node === undefined || typeof node === 'boolean') return null
+  return React.isValidElement(node) ? node : React.createElement(React.Fragment, null, node)
+}
+
 function navAnchor(link: VunoraNavLink, key: string): React.ReactNode {
   if (!link?.url || !link?.label) return null
   return React.createElement(
@@ -893,10 +1055,10 @@ function navAnchor(link: VunoraNavLink, key: string): React.ReactNode {
   )
 }
 
-export function RenderHeader(props: { fallback?: React.ReactNode }): React.ReactNode {
+export function RenderHeader(props: { fallback?: React.ReactNode }): React.ReactElement | null {
   const r = fetchSiteHeader()
   const links = r.data?.navLinks
-  if (!links || links.length === 0) return props.fallback ?? null
+  if (!links || links.length === 0) return vunoraElement(props.fallback)
   const items = links
     .map((l, i) => navAnchor(l, 'vunora-nav-' + String(i)))
     .filter(Boolean)
@@ -906,14 +1068,14 @@ export function RenderHeader(props: { fallback?: React.ReactNode }): React.React
       React.createElement('a', { key: 'vunora-cta', href: cta.url, 'data-vunora-cta': '' }, cta.label),
     )
   }
-  if (items.length === 0) return props.fallback ?? null
+  if (items.length === 0) return vunoraElement(props.fallback)
   return React.createElement('nav', { 'data-vunora-header': '' }, items)
 }
 
-export function RenderFooter(props: { fallback?: React.ReactNode }): React.ReactNode {
+export function RenderFooter(props: { fallback?: React.ReactNode }): React.ReactElement | null {
   const r = fetchSiteFooter()
   const data = r.data
-  if (!data) return props.fallback ?? null
+  if (!data) return vunoraElement(props.fallback)
   const sections: React.ReactNode[] = []
   ;(data.columns ?? []).forEach((col, ci) => {
     const links = (col?.links ?? [])
@@ -933,7 +1095,7 @@ export function RenderFooter(props: { fallback?: React.ReactNode }): React.React
     .map((l, i) => navAnchor(l, 'vunora-legal-' + String(i)))
     .filter(Boolean)
   if (sections.length === 0 && legal.length === 0 && !data.tagline) {
-    return props.fallback ?? null
+    return vunoraElement(props.fallback)
   }
   return React.createElement(
     'footer',
@@ -1328,7 +1490,7 @@ export function useSharedFields(block: VunoraSharedBlock | null): FieldProxy {
 export function RenderSharedBlock(props: {
   block: VunoraSharedBlock | null
   children?: React.ReactNode
-}): React.ReactNode {
+}): React.ReactElement | null {
   const block = props.block
   if (block && block.id && isVunoraPreview()) {
     return React.createElement(
@@ -1337,7 +1499,7 @@ export function RenderSharedBlock(props: {
       props.children,
     )
   }
-  return (props.children ?? null) as React.ReactNode
+  return vunoraElement(props.children)
 }
 
 export type BlockRenderer<T extends VunoraBlock = VunoraBlock> = (
@@ -1480,7 +1642,7 @@ export function VunoraSections(props: {
   fields?: FieldProxy
   sections: VunoraSectionMap
   fallback: string[]
-}): React.ReactNode {
+}): React.ReactElement {
   const live = useLivePreview(props.page)
   const pageId = live && live.id !== undefined && live.id !== null ? String(live.id) : undefined
   const list = useDraftSections(pageId, live?.sections)
@@ -1565,9 +1727,9 @@ function relationId(value: unknown): number | null {
 function exactExperimentAssignment(value: unknown): VunoraExperimentAssignment | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null
   const candidate = value as Record<string, unknown>
-  const experimentId = exactPositiveId(candidate.experimentId)
-  const placementId = exactPositiveId(candidate.placementId)
-  const variantKey = candidate.variantKey
+  const experimentId = exactPositiveId(candidate['experimentId'])
+  const placementId = exactPositiveId(candidate['placementId'])
+  const variantKey = candidate['variantKey']
   return experimentId != null && placementId != null && (variantKey === 'A' || variantKey === 'B')
     ? { experimentId, placementId, variantKey }
     : null
@@ -1612,25 +1774,26 @@ export function RenderBlocks(props: {
   page: VunoraPage | null
   fallback?: React.ReactNode | (() => React.ReactNode)
   collection?: string
-}): React.ReactNode {
+}): React.ReactElement | null {
   const livePage = useLivePreview(props.page)
   const layout = livePage?.layout ?? []
   if (layout.length === 0) {
-    return typeof props.fallback === 'function'
-      ? (props.fallback as () => React.ReactNode)()
-      : (props.fallback ?? null)
+    return vunoraElement(
+      typeof props.fallback === 'function' ? (props.fallback as () => React.ReactNode)() : props.fallback,
+    )
   }
   const rendered: React.ReactNode[] = []
   const assignment = exactExperimentAssignment(livePage?._vunoraExperiment)
   for (let i = 0; i < layout.length; i++) {
     const block = layout[i]
+    if (block === undefined) continue
     const renderer = BLOCK_REGISTRY.get(block.blockType)
     if (!renderer) continue
     const output = renderer(block)
     if (output == null) continue
     const blockId = typeof block.blockId === 'string' && block.blockId !== '' ? block.blockId : null
     const rootAttributes = experimentRootAttributes(assignment, blockId)
-    const formId = block.blockType === 'formBlock' ? relationId(block.form) : null
+    const formId = block.blockType === 'formBlock' ? relationId(block['form']) : null
     const stamped = assignment && blockId && formId != null
       ? stampRenderedForm(output, rootAttributes, formId)
       : output
@@ -1644,9 +1807,9 @@ export function RenderBlocks(props: {
     ))
   }
   if (rendered.length === 0) {
-    return typeof props.fallback === 'function'
-      ? (props.fallback as () => React.ReactNode)()
-      : (props.fallback ?? null)
+    return vunoraElement(
+      typeof props.fallback === 'function' ? (props.fallback as () => React.ReactNode)() : props.fallback,
+    )
   }
   if (livePage && livePage.id && isVunoraPreview()) {
     return React.createElement(
@@ -1678,9 +1841,9 @@ const RT = (b: VunoraBlock, key: string): string => rtText(b[key])
 
 function renderLinks(b: VunoraBlock): Array<React.ReactNode> {
   return ARR(b, 'links').map((row, i) => {
-    const link = (row && typeof row.link === 'object' ? row.link : row) as Record<string, unknown>
-    const label = typeof link.label === 'string' ? link.label : ''
-    const url = typeof link.url === 'string' ? link.url : '#'
+    const link = (row && typeof row['link'] === 'object' ? row['link'] : row) as Record<string, unknown>
+    const label = typeof link['label'] === 'string' ? link['label'] : ''
+    const url = typeof link['url'] === 'string' ? link['url'] : '#'
     return label
       ? React.createElement('a', { href: url, className: 'supercms-link', key: 'lnk' + i }, label)
       : null
@@ -1690,7 +1853,7 @@ function renderLinks(b: VunoraBlock): Array<React.ReactNode> {
 registerBlock('content', (b) => {
   const cols = ARR(b, 'columns')
   const parts = cols.length
-    ? cols.map((c) => rtText(c.richText)).filter(Boolean)
+    ? cols.map((c) => rtText(c['richText'])).filter(Boolean)
     : STR(b, 'body').split(/\n{2,}/).filter(Boolean)
   if (parts.length === 0) return null
   return React.createElement(
@@ -1726,8 +1889,8 @@ registerBlock('featureGrid', (b) => {
     ...features.map((f, i) => React.createElement(
       'div',
       { className: 'supercms-feature', key: i },
-      typeof f.title === 'string' ? React.createElement('h3', { key: 't' }, f.title) : null,
-      typeof f.description === 'string' ? React.createElement('p', { key: 'd' }, f.description) : null,
+      typeof f['title'] === 'string' ? React.createElement('h3', { key: 't' }, f['title']) : null,
+      typeof f['description'] === 'string' ? React.createElement('p', { key: 'd' }, f['description']) : null,
     )),
   )
 })
@@ -1742,8 +1905,8 @@ registerBlock('faq', (b) => {
     ...items.map((q, i) => React.createElement(
       'details',
       { className: 'supercms-faq-item', key: i },
-      typeof q.question === 'string' ? React.createElement('summary', { key: 's' }, q.question) : null,
-      rtText(q.answer) ? React.createElement('p', { key: 'a' }, rtText(q.answer)) : null,
+      typeof q['question'] === 'string' ? React.createElement('summary', { key: 's' }, q['question']) : null,
+      rtText(q['answer']) ? React.createElement('p', { key: 'a' }, rtText(q['answer'])) : null,
     )),
   )
 })
@@ -1757,8 +1920,8 @@ registerBlock('testimonials', (b) => {
     ...items.map((t, i) => React.createElement(
       'figure',
       { className: 'supercms-testimonial', key: i },
-      typeof t.quote === 'string' ? React.createElement('blockquote', { key: 'q' }, t.quote) : null,
-      typeof t.authorName === 'string' ? React.createElement('figcaption', { key: 'a' }, t.authorName) : null,
+      typeof t['quote'] === 'string' ? React.createElement('blockquote', { key: 'q' }, t['quote']) : null,
+      typeof t['authorName'] === 'string' ? React.createElement('figcaption', { key: 'a' }, t['authorName']) : null,
     )),
   )
 })
@@ -1773,14 +1936,14 @@ registerBlock('pricing', (b) => {
     ...plans.map((p, i) => React.createElement(
       'div',
       { className: 'supercms-tier', key: i },
-      typeof p.name === 'string' ? React.createElement('h3', { key: 't' }, p.name) : null,
-      (typeof p.monthlyPrice === 'number' || typeof p.monthlyPrice === 'string')
-        ? React.createElement('p', { className: 'supercms-tier-price', key: 'p' }, String(p.monthlyPrice) + (typeof p.priceSuffix === 'string' ? p.priceSuffix : ''))
+      typeof p['name'] === 'string' ? React.createElement('h3', { key: 't' }, p['name']) : null,
+      (typeof p['monthlyPrice'] === 'number' || typeof p['monthlyPrice'] === 'string')
+        ? React.createElement('p', { className: 'supercms-tier-price', key: 'p' }, String(p['monthlyPrice']) + (typeof p['priceSuffix'] === 'string' ? p['priceSuffix'] : ''))
         : null,
-      typeof p.description === 'string' ? React.createElement('p', { key: 'd' }, p.description) : null,
-      Array.isArray(p.features)
+      typeof p['description'] === 'string' ? React.createElement('p', { key: 'd' }, p['description']) : null,
+      Array.isArray(p['features'])
         ? React.createElement('ul', { key: 'f' },
-            (p.features as Array<Record<string, unknown>>).map((feat, j) => React.createElement('li', { key: j }, feat && typeof feat.label === 'string' ? feat.label : '')))
+            (p['features'] as Array<Record<string, unknown>>).map((feat, j) => React.createElement('li', { key: j }, feat && typeof feat['label'] === 'string' ? feat['label'] : '')))
         : null,
     )),
   )
@@ -1806,8 +1969,8 @@ registerBlock('stats', (b) => {
     ...items.map((s, i) => React.createElement(
       'div',
       { className: 'supercms-stat', key: i },
-      typeof s.value === 'string' ? React.createElement('p', { className: 'supercms-stat-value', key: 'v' }, (typeof s.prefix === 'string' ? s.prefix : '') + s.value + (typeof s.suffix === 'string' ? s.suffix : '')) : null,
-      typeof s.label === 'string' ? React.createElement('p', { className: 'supercms-stat-label', key: 'l' }, s.label) : null,
+      typeof s['value'] === 'string' ? React.createElement('p', { className: 'supercms-stat-value', key: 'v' }, (typeof s['prefix'] === 'string' ? s['prefix'] : '') + s['value'] + (typeof s['suffix'] === 'string' ? s['suffix'] : '')) : null,
+      typeof s['label'] === 'string' ? React.createElement('p', { className: 'supercms-stat-label', key: 'l' }, s['label']) : null,
     )),
   )
 })
@@ -1818,8 +1981,8 @@ registerBlock('logoCloud', (b) => {
   return React.createElement(
     'section',
     { className: 'supercms-logo-cloud' },
-    logos.map((l, i) => typeof l.url === 'string'
-      ? React.createElement('img', { src: l.url, alt: typeof l.alt === 'string' ? l.alt : '', key: i, className: 'supercms-logo' })
+    logos.map((l, i) => typeof l['url'] === 'string'
+      ? React.createElement('img', { src: l['url'], alt: typeof l['alt'] === 'string' ? l['alt'] : '', key: i, className: 'supercms-logo' })
       : null),
   )
 })
@@ -1939,7 +2102,7 @@ const clientCache = new Map<string, VunoraPage | null>()
 
 export function fetchPageClient(
   slug: string,
-  opts: { locale?: string; visitorId?: string } = {},
+  opts: { locale?: string | undefined; visitorId?: string | undefined } = {},
 ): { data: VunoraPage | null; settled: boolean } {
   const personalized = typeof opts.visitorId === 'string'
   const key = `${slug}:${opts.locale ?? 'default'}:${personalized ? 'visitor:' + opts.visitorId : 'control'}`
@@ -2083,7 +2246,7 @@ export async function fetchPostBySlug(
 function vunoraPreviewBuild(): boolean {
   if (!vunoraBuilding()) return false
   const proc = (globalThis as { process?: { env?: { [name: string]: string | undefined } } }).process
-  return proc?.env?.VUNORA_PREVIEW_BUILD === '1'
+  return proc?.env?.['VUNORA_PREVIEW_BUILD'] === '1'
 }
 
 export async function readPostBySlug(
@@ -2143,7 +2306,7 @@ const clientPostBySlugCache = new Map<string, VunoraPost | null>()
 
 export function fetchPostBySlugClient(
   slug: string,
-  opts: { locale?: string; type?: string } = {},
+  opts: { locale?: string | undefined; type?: string } = {},
 ): { data: VunoraPost | null; settled: boolean } {
   const key = `${opts.type ?? '*'}:${slug}:${opts.locale ?? 'default'}`
   if (!API_URL || !WEBSITE_ID || vunoraOwnLanguage(opts.locale)) {
@@ -2433,7 +2596,7 @@ if (typeof window !== 'undefined' && API_URL && WEBSITE_ID && process.env.NEXT_P
     const vunoraHandover = vunoraTakeCookielessVisit()
     const { id: sessionId, isNew: isNewSession } = getSessionId()
 
-    type TrackEvent = { event: string; url?: string; pathname?: string; referrer?: string; properties?: Record<string, unknown>; ts?: number }
+    type TrackEvent = { event: string; url?: string; pathname?: string; referrer?: string | undefined; properties?: Record<string, unknown>; ts?: number }
     const queue: TrackEvent[] = []
     let flushTimer: ReturnType<typeof setTimeout> | null = null
     const flush = (useBeacon = false): void => {
@@ -2540,10 +2703,10 @@ if (typeof window !== 'undefined' && API_URL && WEBSITE_ID && process.env.NEXT_P
         const forms = root.tagName === 'FORM' ? [root] : Array.from(root.querySelectorAll('form'))
         forms.forEach((candidate) => {
           if (candidate.closest('[data-vunora-block-id]') !== root) return
-          candidate.setAttribute('data-vunora-experiment-id', String(context.experimentId))
-          candidate.setAttribute('data-vunora-experiment-placement-id', String(context.placementId))
-          candidate.setAttribute('data-vunora-experiment-variant', String(context.variantKey))
-          candidate.setAttribute('data-vunora-block-id', String(context.block_id))
+          candidate.setAttribute('data-vunora-experiment-id', String(context['experimentId']))
+          candidate.setAttribute('data-vunora-experiment-placement-id', String(context['placementId']))
+          candidate.setAttribute('data-vunora-experiment-variant', String(context['variantKey']))
+          candidate.setAttribute('data-vunora-block-id', String(context['block_id']))
           candidate.setAttribute('data-vunora-form-id', formRaw)
         })
       })
@@ -2821,33 +2984,33 @@ function installVendorFormListeners(
       const data = asRecord(e.data)
       if (!data) return
       const origin = typeof e.origin === 'string' ? e.origin : ''
-      if (data.type === 'hsFormCallback') {
-        if (data.eventName !== 'onFormSubmitted') return
+      if (data['type'] === 'hsFormCallback') {
+        if (data['eventName'] !== 'onFormSubmitted') return
         if (origin === window.location.origin || fromHost(origin, ['hsforms.net', 'hsforms.com', 'hubspot.com'])) {
-          send('hubspot', data.id)
+          send('hubspot', data['id'])
         }
         return
       }
-      if (data.type === 'form-submit') {
-        if (fromHost(origin, ['typeform.com'])) send('typeform', data.formId)
+      if (data['type'] === 'form-submit') {
+        if (fromHost(origin, ['typeform.com'])) send('typeform', data['formId'])
         return
       }
-      if (data.event === 'Tally.FormSubmitted') {
-        const payload = asRecord(data.payload)
-        if (fromHost(origin, ['tally.so'])) send('tally', payload ? payload.formId : undefined)
+      if (data['event'] === 'Tally.FormSubmitted') {
+        const payload = asRecord(data['payload'])
+        if (fromHost(origin, ['tally.so'])) send('tally', payload ? payload['formId'] : undefined)
         return
       }
-      if (data.event === 'calendly.event_scheduled') {
+      if (data['event'] === 'calendly.event_scheduled') {
         if (fromHost(origin, ['calendly.com'])) send('calendly')
       }
     })
     window.addEventListener('hs-form-event:on-submission:success', (e: Event) => {
       const detail = asRecord((e as CustomEvent).detail)
-      send('hubspot', detail ? detail.formId : undefined)
+      send('hubspot', detail ? detail['formId'] : undefined)
     })
     window.addEventListener('Tally.FormSubmitted', (e: Event) => {
       const detail = asRecord((e as CustomEvent).detail)
-      send('tally', detail ? detail.formId : undefined)
+      send('tally', detail ? detail['formId'] : undefined)
     })
   } catch (err) { /* no window events in this runtime */ }
 
@@ -2857,9 +3020,9 @@ function installVendorFormListeners(
   const calDone: unknown[] = []
   const attach = (): void => {
     try {
-      const mkto = g.MktoForms2 as { whenReady?: Fn } | undefined
-      if (!attached.marketo && mkto && typeof mkto.whenReady === 'function') {
-        attached.marketo = true
+      const mkto = g['MktoForms2'] as { whenReady?: Fn } | undefined
+      if (!attached['marketo'] && mkto && typeof mkto.whenReady === 'function') {
+        attached['marketo'] = true
         mkto.whenReady((form: unknown) => {
           const f = form as { onSuccess?: Fn; getId?: () => unknown } | null
           if (!f || typeof f.onSuccess !== 'function') return
@@ -2868,7 +3031,7 @@ function installVendorFormListeners(
       }
     } catch (err) { /* Marketo not ready */ }
     try {
-      const cal = g.Cal as (Fn & { ns?: Record<string, unknown> }) | undefined
+      const cal = g['Cal'] as (Fn & { ns?: Record<string, unknown> }) | undefined
       const apis: unknown[] = typeof cal === 'function' ? [cal] : []
       if (cal && cal.ns && typeof cal.ns === 'object') {
         for (const name of Object.keys(cal.ns)) apis.push(cal.ns[name])
@@ -2880,21 +3043,21 @@ function installVendorFormListeners(
           action: 'bookingSuccessfulV2',
           callback: (e: unknown) => {
             const detail = asRecord((e as { detail?: unknown } | null)?.detail)
-            const booked = detail ? asRecord(detail.data) : null
-            send('cal', booked ? booked.eventTypeId : undefined)
+            const booked = detail ? asRecord(detail['data']) : null
+            send('cal', booked ? booked['eventTypeId'] : undefined)
           },
         })
       }
     } catch (err) { /* Cal.com not ready */ }
     try {
-      const drift = g.drift as { on?: Fn } | undefined
-      if (!attached.drift && drift && typeof drift.on === 'function') {
-        attached.drift = true
+      const drift = g['drift'] as { on?: Fn } | undefined
+      if (!attached['drift'] && drift && typeof drift.on === 'function') {
+        attached['drift'] = true
         drift.on('ready', () => {
           if (typeof drift.on !== 'function') return
           drift.on('emailCapture', (event: unknown) => {
             const data = asRecord((event as { data?: unknown } | null)?.data)
-            send('drift', data ? data.campaignId : undefined)
+            send('drift', data ? data['campaignId'] : undefined)
           })
         })
       }
@@ -3204,33 +3367,33 @@ export function vunoraPostJsonLd(
   if (!headline) return undefined
   const article: Record<string, unknown> = { '@type': 'BlogPosting', headline }
   const description = vunoraHeadText(doc.meta?.description) ?? vunoraHeadText(doc.description) ?? vunoraHeadText(doc.excerpt)
-  if (description) article.description = description
+  if (description) article['description'] = description
   const image = vunoraImageUrl({ meta: { image: doc.heroImage } }) ?? vunoraImageUrl(doc)
-  if (image) article.image = image
+  if (image) article['image'] = image
   const published = vunoraHeadText(doc.publishedAt)
-  if (published) article.datePublished = published
+  if (published) article['datePublished'] = published
   const modified = vunoraHeadText(doc.updatedAt)
-  if (modified) article.dateModified = modified
+  if (modified) article['dateModified'] = modified
   const authors = vunoraPostAuthors(doc)
-  if (authors.length > 0) article.author = authors.length === 1 ? authors[0] : authors
+  if (authors.length > 0) article['author'] = authors.length === 1 ? authors[0] : authors
   const publisherName = vunoraHeadText(publisher?.organizationName)
   if (publisherName) {
     const org: Record<string, unknown> = { '@type': 'Organization', name: publisherName }
     const logo = vunoraImageUrl({ meta: { image: publisher?.logo } })
-    if (logo) org.logo = { '@type': 'ImageObject', url: logo }
-    article.publisher = org
+    if (logo) org['logo'] = { '@type': 'ImageObject', url: logo }
+    article['publisher'] = org
   }
   const graph: Array<Record<string, unknown>> = [article]
   const own = vunoraHeadText(path)
   const url = own ? vunoraSiteUrl(own) : undefined
   if (own && url) {
-    article.mainEntityOfPage = { '@type': 'WebPage', '@id': url }
+    article['mainEntityOfPage'] = { '@type': 'WebPage', '@id': url }
     const home = vunoraSiteUrl('/')
     const parts = own.split('/').filter((part) => part !== '')
     if (home && parts.length > 0) {
       const items: Array<Record<string, unknown>> = [{ '@type': 'ListItem', position: 1, name: 'Home', item: home }]
       if (parts.length > 1) {
-        const listName = vunoraListName(parts[parts.length - 2])
+        const listName = vunoraListName(parts[parts.length - 2] ?? '')
         const listUrl = vunoraSiteUrl('/' + parts.slice(0, -1).join('/'))
         if (listName && listUrl) items.push({ '@type': 'ListItem', position: 2, name: listName, item: listUrl })
       }
@@ -3283,26 +3446,26 @@ export function vunoraNextMetadata(
   const openGraph = vunoraInheritedGroup(parent, 'openGraph')
   let ownsOpenGraph = false
   if (tags.url) {
-    openGraph.url = tags.url
+    openGraph['url'] = tags.url
     ownsOpenGraph = true
   }
   if (tags.title) {
-    openGraph.title = tags.title
+    openGraph['title'] = tags.title
     ownsOpenGraph = true
   }
   if (tags.description) {
-    openGraph.description = tags.description
+    openGraph['description'] = tags.description
     ownsOpenGraph = true
   }
   if (tags.image) {
-    openGraph.images = [{ url: tags.image }]
+    openGraph['images'] = [{ url: tags.image }]
     ownsOpenGraph = true
   }
 
   const alternates = vunoraInheritedGroup(parent, 'alternates')
   let ownsAlternates = false
   if (tags.canonical) {
-    alternates.canonical = tags.canonical
+    alternates['canonical'] = tags.canonical
     ownsAlternates = true
   }
 
@@ -3332,9 +3495,9 @@ export function vunoraOrganizationJsonLd(header: VunoraOrganizationHeader): stri
   if (!name) return undefined
   const org: Record<string, unknown> = { '@context': 'https://schema.org', '@type': 'Organization', name }
   const url = vunoraOrganizationHomeUrl()
-  if (url) org.url = url
+  if (url) org['url'] = url
   const logo = vunoraImageUrl({ meta: { image: header?.logo } } as VunoraHeadDoc)
-  if (logo) org.logo = logo
+  if (logo) org['logo'] = logo
   return vunoraSerializeJsonLd(org)
 }
 
