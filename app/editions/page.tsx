@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import PastEditonCard from '../../components/Cards/PastEditionCard/PastEditionCard';
 import pastEditionsArchiveLinks from '../../config/editions.json';
 import { fetchPage, readFields, VunoraSections, type VunoraSectionMap } from '../../lib/vunora';
+import { cookies } from 'next/headers';
 
 export const metadata: Metadata = {
   title: 'Past Editions | AACoT',
 };
 
 export default async function PastEditions() {
-  const { data: cmsPage } = await fetchPage('editions');
+  const { data: cmsPage } = await fetchPage('editions', undefined, ((await cookies()).get('vunora_visitor_id') ?? (await cookies()).get('supercms_visitor_id'))?.value);
   const f = readFields(cmsPage);
   const sections: VunoraSectionMap = {
     section: (f) => (

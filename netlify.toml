@@ -15,7 +15,7 @@
   for = "/*"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
-    Content-Security-Policy = "frame-ancestors 'self'"
+    Content-Security-Policy = "frame-ancestors 'self' https://vunora-app-44113998507.us-east4.run.app"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
