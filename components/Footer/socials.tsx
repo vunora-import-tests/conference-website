@@ -45,7 +45,7 @@ function Socials(): JSX.Element {
     href: 'https://www.youtube.com/asyncapi',
     icon: Youtube,
     iconHoverClass: (f.text_20 ?? 'hover:bg-social-youtube hover:text-white'),
-    tooltipHoverClass: (f.text_21 ?? 'group-hover:bg-social-youtube'),
+    tooltipHoverClass: ('group-hover:bg-social-youtube'),
     itemTest: (f.text_22 ?? 'footer-icon-youtube'),
     linkTest: (f.text_23 ?? 'footer-youtube'),
     tooltipTest: (f.text_24 ?? 'footer-tooltip-youtube'),

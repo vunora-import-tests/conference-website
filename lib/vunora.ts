@@ -511,6 +511,19 @@ type FieldProxy = {
   div_aria_label_1?: string
   dropdown_dropdown_placeholder_1?: string
   faq_section_text_1?: string
+  field_registration2026_button_label_1?: string
+  field_registration2026_heading_1?: string
+  field_registration2026_heading_2?: string
+  field_registration2026_nav_aria_label_1?: string
+  field_registration2026_para_1?: string
+  field_registration2026_text_1?: string
+  field_registration2026_text_2?: string
+  field_registration2026_text_3?: string
+  field_registration2026_text_4?: string
+  field_registration2026_text_5?: string
+  field_registration2026_text_6?: string
+  field_registration2026_text_7?: string
+  field_registration2026_text_8?: string
   header_button_text_1?: string
   header_text_1?: string
   header_text_2?: string
@@ -541,16 +554,17 @@ type FieldProxy = {
   hosting_steps_text_2?: string
   image_alt_1?: string
   link_href_1?: string
-  metadata_description_1?: string
-  metadata_title_1?: string
   past_edition_card_para_1?: string
+  socials_array_href_1?: string
+  socials_array_href_2?: string
+  socials_array_href_3?: string
+  socials_array_href_4?: string
   sponsors_text_1?: string
   sponsors_text_2?: string
   sponsors_text_3?: string
   step_four_button_label_1?: string
   step_four_button_label_2?: string
   step_four_button_label_3?: string
-  step_four_button_label_4?: string
   step_four_heading_1?: string
   step_four_para_1?: string
   step_four_text_1?: string
@@ -590,30 +604,16 @@ type FieldProxy = {
   text_11?: string
   text_12?: string
   text_13?: string
-  text_14?: string
-  text_15?: string
   text_16?: string
   text_17?: string
   text_18?: string
   text_19?: string
   text_2?: string
   text_20?: string
-  text_21?: string
   text_22?: string
   text_23?: string
   text_24?: string
-  text_25?: string
-  text_26?: string
-  text_27?: string
-  text_28?: string
-  text_29?: string
   text_3?: string
-  text_30?: string
-  text_31?: string
-  text_32?: string
-  text_33?: string
-  text_34?: string
-  text_35?: string
   text_4?: string
   text_5?: string
   text_6?: string
@@ -622,8 +622,11 @@ type FieldProxy = {
   text_9?: string
   ticket_card_button_aria_label_1?: string
   ticket_card_button_aria_label_2?: string
+  ticket_card_button_label_1?: string
+  ticket_card_button_label_2?: string
   ticket_card_button_text_1?: string
   ticket_card_para_1?: string
+  ticket_card_text_1?: string
   ticket_card_text_2?: string
   venue_card_text_1?: string
   venue_selector_link_label_1?: string
