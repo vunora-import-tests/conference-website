@@ -604,6 +604,7 @@ type FieldProxy = {
   text_11?: string
   text_12?: string
   text_13?: string
+  text_15?: string
   text_16?: string
   text_17?: string
   text_18?: string
@@ -613,6 +614,7 @@ type FieldProxy = {
   text_22?: string
   text_23?: string
   text_24?: string
+  text_25?: string
   text_3?: string
   text_4?: string
   text_5?: string
