@@ -5,7 +5,7 @@ import { fetchGallery } from '../lib/gallery/cloudinary';
 const GALLERY_PHOTO_COUNT = 5;
 
 export const metadata: Metadata = {
-  title: 'AsyncAPI Conference',
+  title: 'AsyncAPI Conference (Walk 22 Dec)',
   description: 'AsyncAPI Conference - The conference for the AsyncAPI community',
 };
 export const revalidate = 3600;
