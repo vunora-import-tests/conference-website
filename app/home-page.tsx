@@ -257,7 +257,7 @@ export default function HomePage({
                 className="mt-6"
                 textColor="text-gray-200"
               >
-                {f.home_page_text_9 ?? 'A look back at the talks, workshops and people from our recent conferences.'}
+                {f.home_page_text_9 ?? 'A look back at the talks, workshops and people from our recent conferences. (Walk 22 Dec repo)'}
               </Paragraph>
             </div>
             <div className="mt-16 w-content-lg lg:w-full">
