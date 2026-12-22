@@ -249,7 +249,7 @@ export default function HomePage({
               typeStyle="heading-md"
               className="text-gradient text-center lg:mt-10"
             >
-              {f.home_page_text_8 ?? 'Moments from AsyncAPI Conf'}
+              {f.home_page_text_8 ?? 'Moments from AsyncAPI Conf (Walk 22 Dec repo)'}
             </Heading>
             <div className="max-w-3xl sm:w-full text-center">
               <Paragraph
