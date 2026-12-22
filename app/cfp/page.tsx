@@ -46,7 +46,7 @@ export default async function CfpPage() {
         </Heading>
         <div className="max-w-3xl mt-6">
           <Paragraph typeStyle="body-lg" textColor="text-gray-200">
-            {f.text_2 ?? 'Choose the conference edition you want to submit to. Some CFPs are managed in Pretalx and some partner events may use their own CFP systems. (Walk two)'}
+            {f.text_2 ?? 'Choose the conference edition you want to submit to. Some CFPs are managed in Pretalx and some partner events may use their own CFP systems.'}
           </Paragraph>
         </div>
       </div>
