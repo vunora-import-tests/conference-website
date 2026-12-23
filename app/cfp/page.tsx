@@ -42,7 +42,7 @@ export default async function CfpPage() {
       /* vunora-anchor: main[0]/div[0] */
       <div className="text-center flex flex-col items-center">
         <Heading typeStyle="heading-lg" className="text-gradient">
-          {f.text_1 ?? 'Call for Proposals'}
+          {f.text_1 ?? 'Call for Proposals (Walk three repo)'}
         </Heading>
         <div className="max-w-3xl mt-6">
           <Paragraph typeStyle="body-lg" textColor="text-gray-200">
