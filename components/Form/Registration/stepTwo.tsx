@@ -23,7 +23,7 @@ function StepTwoRegistration({
         {f.step_two_heading_1 ?? 'Event Details'}
       </h1>
       <p className="text-dark-600 border-b border-dark-700 pb-2 mb-2">
-        {f.step_two_para_1 ?? 'Tell us how you\'ll attend so we can reserve your place.'}
+        {f.step_two_para_1 ?? 'Tell us how you\'ll attend so we can keep your place.'}
       </p>
       <div
         className="space-y-2 last:space-y-6"

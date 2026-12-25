@@ -12,7 +12,7 @@ function StepOneRegistration({ setStep, setForm, data }: CfpStepProps): JSX.Elem
   return (
     <form onSubmit={(e) => setStep(e, 2)} data-test="reg-step-one">
       <h1 id="step-one-heading" className="text-white font-bold text-4xl lg:text-3xl">{f.step_one_heading_1 ?? 'Personal Info'}</h1>
-      <p className="text-dark-600 border-b border-dark-700 pb-2 mb-2">{f.step_one_para_1 ?? 'Tell us who you are so we can prepare your ticket.'}</p>
+      <p className="text-dark-600 border-b border-dark-700 pb-2 mb-2">{f.step_one_para_1 ?? 'Tell us who you are so we can print your ticket.'}</p>
       <div className=" space-y-2 last:space-y-6" role="group" aria-labelledby="step-one-heading">
         <div className='space-y-1'>
           <label htmlFor="fullName" className="text-dark-600 text-lg">
