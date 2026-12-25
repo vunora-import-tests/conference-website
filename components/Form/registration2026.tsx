@@ -79,7 +79,7 @@ export default function Registration2026(): JSX.Element {
   return (
     <div className="p-4" id="registration-2026" ref={confetiRef}>
       <h1 className="text-white font-bold text-5xl lg:text-3xl">{f.field_registration2026_heading_2 ?? 'Conference 2026 Registration'}</h1>
-      <p className="text-dark-500 text-lg">{f.field_registration2026_para_1 ?? 'Please provide your details to register for the event.'}</p>
+      <p className="text-dark-500 text-lg">{f.field_registration2026_para_1 ?? 'Please provide your details to register for the event today.'}</p>
       <div className="mt-2 border-b border-charcoal" />
       <div className="flex lg:flex-col">
         <nav className="lg:hidden border-r w-120 border-charcoal" aria-label={f.field_registration2026_nav_aria_label_1 ?? 'Registration progress'}>
