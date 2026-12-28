@@ -32,12 +32,12 @@ function Header(): JSX.Element {
                   level="h1"
                   typeStyle="heading-lg"
                 >
-                  {f.header_text_1 ?? 'AsyncAPI Conference Git QA28 A'} {new Date().getFullYear()}
+                  {f.header_text_1 ?? 'AsyncAPI Conference QA28 A'} {new Date().getFullYear()}
                 </Heading>
               </div>
               <div className="w-content-xs sm:w-full text-center">
                 <Paragraph className="mt-4" textColor="text-gray-200">
-                  {f.header_text_2 ?? 'Join us for the AsyncAPI Conference, bringing the latest in AsyncAPI technology to locations worldwide!'}
+                  {f.header_text_2 ?? 'Join us for the AsyncAPI Conference, bringing the latest in AsyncAPI technology to locations worldwide for QA28 A!'}
                 </Paragraph>
               </div>
               <div className="mt-14 relative flex items-center justify-center gap-4 flex-wrap">
