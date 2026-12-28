@@ -37,7 +37,7 @@ function Header(): JSX.Element {
               </div>
               <div className="w-content-xs sm:w-full text-center">
                 <Paragraph className="mt-4" textColor="text-gray-200">
-                  {f.header_text_2 ?? 'Join us for the AsyncAPI Conference, bringing the latest in AsyncAPI technology to locations worldwide for QA28 A!'}
+                  {f.header_text_2 ?? 'Join us for the AsyncAPI Conference, bringing the latest in AsyncAPI technology to locations worldwide!'}
                 </Paragraph>
               </div>
               <div className="mt-14 relative flex items-center justify-center gap-4 flex-wrap">
