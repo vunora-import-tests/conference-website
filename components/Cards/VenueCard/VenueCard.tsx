@@ -5,12 +5,15 @@ import { City } from '../../../types/types';
 import { getEventStatus } from '../../../utils/status';
 import MapPointer from '../../illustration/mapPointer';
 import { resolveCfpUrl } from '../../../utils/pretalx';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../../lib/vunora';
 
 interface IVenue {
   city: City;
 }
 
 function VenueCard({ city }: IVenue) {
+  const { data: cmsPage } = fetchPageClient('home', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const eventStatus = getEventStatus(city.date);
   const cfpUrl = resolveCfpUrl(city.cfp);
 
@@ -29,7 +32,7 @@ function VenueCard({ city }: IVenue) {
               <div
                 className={`border text-white text-md rounded-lg px-2 py-1 text-center mt-2`}
               >
-                cfp is open
+                {f.venue_card_text_1 ?? 'cfp is open'}
               </div>
             )}
             <button

@@ -7,6 +7,7 @@ import { City } from '../../types/types';
 import { isCfpDeadlinePassed } from '../../utils/cfp-deadline';
 import { isExternalUrl, resolveCfpUrl } from '../../utils/pretalx';
 import { cities } from '../../config/conference-data';
+import { fetchPage, readFields, VunoraSections, type VunoraSectionMap } from '../../lib/vunora';
 
 type CfpCity = City & {
   cfpDeadlinePassed: boolean;
@@ -18,7 +19,9 @@ export const metadata: Metadata = {
   description: 'Open calls for proposals for AsyncAPI Conference events.',
 };
 
-export default function CfpPage() {
+export default async function CfpPage() {
+  const { data: cmsPage } = await fetchPage('cfp');
+  const f = readFields(cmsPage);
   const openCfps: CfpCity[] = cities.reduce<CfpCity[]>((acc, city) => {
     const cfpUrl = resolveCfpUrl(city.cfp);
 
@@ -33,21 +36,22 @@ export default function CfpPage() {
     return acc;
   }, []);
 
-  return (
-    <main className="container mt-32 mb-24">
+  const sections: VunoraSectionMap = {
+    section: (f) => (
+      /* vunora-anchor: main[0]/div[0] */
       <div className="text-center flex flex-col items-center">
         <Heading typeStyle="heading-lg" className="text-gradient">
-          Call for Proposals
+          {f.text_1 ?? 'Call for Proposals'}
         </Heading>
         <div className="max-w-3xl mt-6">
           <Paragraph typeStyle="body-lg" textColor="text-gray-200">
-            Choose the conference edition you want to submit to. Some CFPs are
-            managed in Pretalx and some partner events may use their own CFP
-            systems.
+            {f.text_2 ?? 'Choose the conference edition you want to submit to. Some CFPs are managed in Pretalx and some partner events may use their own CFP systems.'}
           </Paragraph>
         </div>
       </div>
-
+    ),
+    section_2: (f) => (
+      /* vunora-anchor: main[0]/div[1] */
       <div className="mt-16 grid grid-cols-3 lg:grid-cols-2 sm:grid-cols-1 gap-6">
         {openCfps.map((city) => (
           <div
@@ -69,7 +73,7 @@ export default function CfpPage() {
                 {city.date}
               </Paragraph>
               <Paragraph className="mt-3" textColor="text-gray-400">
-                CFP deadline: {city.cfpDate}
+                {f.text_3 ?? 'CFP deadline:'} {city.cfpDate}
               </Paragraph>
             </div>
             {city.cfpDeadlinePassed ? (
@@ -77,7 +81,7 @@ export default function CfpPage() {
                 type="button"
                 disabled
                 className="w-full mt-8 opacity-60 text-sm"
-                text="CFP deadline has passed"
+                text={f.button_text_1 ?? 'CFP deadline has passed'}
               />
             ) : (
               <Link
@@ -89,18 +93,23 @@ export default function CfpPage() {
                 <Button
                   type="button"
                   className="w-full"
-                  text="Submit a Proposal"
+                  text={f.button_text_2 ?? 'Submit a Proposal'}
                 />
               </Link>
             )}
           </div>
         ))}
       </div>
+    ),
+  }
+  return (
+    <main className="container mt-32 mb-24">
+      <VunoraSections page={cmsPage} fields={f} sections={sections} fallback={['section', 'section_2']} />
 
       {openCfps.length === 0 && (
         <div className="mt-16 text-center">
           <Heading typeStyle="heading-md-semibold" className="text-white">
-            No CFPs are open right now.
+            {f.text_4 ?? 'No CFPs are open right now.'}
           </Heading>
         </div>
       )}

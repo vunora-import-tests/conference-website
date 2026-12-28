@@ -4,6 +4,7 @@ import Paragraph from '../../../components/Typography/paragraph';
 import Button from '../../../components/Buttons/button';
 import { HOSTING_STEPS, GITHUB_DISCUSSION_URL } from '../constants';
 import Github from '../../../components/illustration/Socials/Github';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../../lib/vunora';
 
 interface HostingStepsProps {
   containerVariants: Variants;
@@ -14,6 +15,8 @@ export default function HostingSteps({
   containerVariants,
   itemVariants,
 }: HostingStepsProps) {
+  const { data: cmsPage } = fetchPageClient('meetups', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   return (
     <div className="sponsor-bg mt-24 h-auto min-h-screen lg:mt-16 sm:mt-12">
       <motion.div
@@ -29,7 +32,7 @@ export default function HostingSteps({
               className="mt-20 font-extrabold text-white text-center"
               level="h1"
             >
-              How to Host a Meetup
+              {f.hosting_steps_text_1 ?? 'How to Host a Meetup'}
             </Heading>
           </motion.div>
           <div className="w-full max-w-5xl">
@@ -69,7 +72,7 @@ export default function HostingSteps({
               <Button className="w-auto px-8" type="button">
                 <div className="flex items-center justify-center">
                   <Github className="w-5 h-5 mr-2" />
-                  Propose a Meetup
+                  {f.hosting_steps_text_2 ?? 'Propose a Meetup'}
                 </div>
               </Button>
             </a>

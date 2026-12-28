@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, Variants } from 'framer-motion';
 import Heading from '../../../components/Typography/heading';
 import MeetupCard from '../../../components/Cards/MeetupCard';
 import { MEETUP_ITEMS, ITEM_WIDTH, GAP } from '../constants';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../../lib/vunora';
 
 interface HorizontalScrollSectionProps {
   containerVariants: Variants;
@@ -11,6 +12,8 @@ interface HorizontalScrollSectionProps {
 export default function HorizontalScrollSection({
   containerVariants,
 }: HorizontalScrollSectionProps) {
+  const { data: cmsPage } = fetchPageClient('meetups', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [scrollHeight, setScrollHeight] = useState(0);
 
@@ -47,7 +50,7 @@ export default function HorizontalScrollSection({
           className="px-4 text-white font-extrabold sm:text-3xl"
           level="h1"
         >
-          What happens at AsyncAPI Meetup?
+          {f.horizontal_scroll_section_text_1 ?? 'What happens at AsyncAPI Meetup?'}
         </Heading>
       </section>
 

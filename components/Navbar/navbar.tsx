@@ -13,8 +13,11 @@ import { isExternalUrl, resolveCfpUrl } from '../../utils/pretalx';
 import { links } from '../../config/navigation';
 import { usePathname } from 'next/navigation';
 import { useSectionTracker } from '../../hooks/useSectionTracker';
+import { fetchSharedBlock, useSharedFields } from '../../lib/vunora';
 
 function Navbar(): JSX.Element {
+  const sb = fetchSharedBlock('ff75d39cc5c18b7e');
+  const f = useSharedFields(sb.data);
   const isTablet = useMediaQuery({ maxWidth: '1118px' });
   const pathname = usePathname();
   const { isActive } = useSectionTracker(pathname);
@@ -103,7 +106,7 @@ function Navbar(): JSX.Element {
               <div className="flex items-center cursor-pointer">
                 <Image
                   src="/img/logos/2025-logo.png"
-                  alt="conference logo"
+                  alt={f.image_alt_1 ?? 'conference logo'}
                   width={150}
                   height={33}
                 />
