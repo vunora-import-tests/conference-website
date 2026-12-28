@@ -32,7 +32,7 @@ function Header(): JSX.Element {
                   level="h1"
                   typeStyle="heading-lg"
                 >
-                  {f.header_text_1 ?? 'AsyncAPI Conference QA28 A'} {new Date().getFullYear()}
+                  {f.header_text_1 ?? 'AsyncAPI Conference Git QA28 A'} {new Date().getFullYear()}
                 </Heading>
               </div>
               <div className="w-content-xs sm:w-full text-center">
