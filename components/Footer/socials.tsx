@@ -3,11 +3,16 @@ import LinkedIn from '../illustration/Socials/LinkedIn';
 import Github from '../illustration/Socials/Github';
 import X from '../illustration/Socials/X';
 import Youtube from '../illustration/Socials/Youtube';
+import { fetchSharedBlock, useSharedFields } from '../../lib/vunora';
 
-const socials = [
+
+function Socials(): JSX.Element {
+  const sb = fetchSharedBlock('538beec1c5075bd3');
+  const f = useSharedFields(sb.data);
+  const socials = [
   {
-    name: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/asyncapi',
+    name: (f.text_1 ?? 'LinkedIn'),
+    href: (f.href_1 ?? 'https://www.linkedin.com/company/asyncapi'),
     icon: LinkedIn,
     iconHoverClass: 'hover:bg-social-linkedin hover:text-white',
     tooltipHoverClass: 'group-hover:bg-social-linkedin',
@@ -16,8 +21,8 @@ const socials = [
     tooltipTest: 'footer-tooltip-linkedin',
   },
   {
-    name: 'GitHub',
-    href: 'https://github.com/asyncapi',
+    name: (f.text_2 ?? 'GitHub'),
+    href: (f.href_2 ?? 'https://github.com/asyncapi'),
     icon: Github,
     iconHoverClass: 'hover:bg-charcoal hover:text-white',
     tooltipHoverClass: 'group-hover:bg-charcoal',
@@ -26,8 +31,8 @@ const socials = [
     tooltipTest: 'footer-tooltip-github',
   },
   {
-    name: 'Twitter',
-    href: 'https://x.com/asyncapispec',
+    name: (f.text_3 ?? 'Twitter'),
+    href: (f.href_3 ?? 'https://x.com/asyncapispec'),
     icon: X,
     iconHoverClass: 'hover:bg-charcoal hover:text-white',
     tooltipHoverClass: 'group-hover:bg-charcoal',
@@ -36,8 +41,8 @@ const socials = [
     tooltipTest: 'footer-tooltip-twitter',
   },
   {
-    name: 'YouTube',
-    href: 'https://www.youtube.com/asyncapi',
+    name: (f.text_4 ?? 'YouTube'),
+    href: (f.href_4 ?? 'https://www.youtube.com/asyncapi'),
     icon: Youtube,
     iconHoverClass: 'hover:bg-social-youtube hover:text-white',
     tooltipHoverClass: 'group-hover:bg-social-youtube',
@@ -46,8 +51,6 @@ const socials = [
     tooltipTest: 'footer-tooltip-youtube',
   },
 ];
-
-function Socials(): JSX.Element {
   return (
     <ul className="inline-flex list-none justify-center space-x-2" data-test="social-wrapper">
       {socials.map(

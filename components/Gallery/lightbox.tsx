@@ -9,6 +9,7 @@ import Cancel from '../illustration/cancel';
 import { GalleryItem } from '../../types/types';
 import { cloudinaryUrl } from '../../utils/cloudinary';
 import { BLUR_DATA_URL } from '../../utils/image-blur';
+import { fetchSharedBlock, useSharedFields } from '../../lib/vunora';
 
 const LIGHTBOX_WIDTH = 1920;
 const CONTROL_CLASSES =
@@ -29,6 +30,8 @@ function Lightbox({
   onNavigate,
   onClose,
 }: LightboxProps): JSX.Element {
+  const sb = fetchSharedBlock('39b034cf71250d8d');
+  const f = useSharedFields(sb.data);
   const dialogRef = useRef<HTMLDivElement>(null);
   const item = items[index];
   const hasMultiple = items.length > 1;
@@ -90,7 +93,7 @@ function Lightbox({
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-label="Photo viewer"
+      aria-label={f.div_aria_label_1 ?? 'Photo viewer'}
       data-test="gallery-lightbox"
       className="fixed inset-0 z-modal flex flex-col items-center justify-center bg-black/90 p-4"
       onClick={onClose}

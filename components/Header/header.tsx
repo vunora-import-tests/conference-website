@@ -8,8 +8,11 @@ import Announcement from '../announcement';
 import Link from 'next/link';
 import { cities } from '../../config/conference-data';
 import SubmitTalkDropdown from './SubmitTalkDropdown';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../lib/vunora';
 
 function Header(): JSX.Element {
+  const { data: cmsPage } = fetchPageClient('home', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
 
   return (
     <div className="relative">
@@ -29,13 +32,12 @@ function Header(): JSX.Element {
                   level="h1"
                   typeStyle="heading-lg"
                 >
-                  AsyncAPI Conference {new Date().getFullYear()}
+                  {f.header_text_1 ?? 'AsyncAPI Conference'} {new Date().getFullYear()}
                 </Heading>
               </div>
               <div className="w-content-xs sm:w-full text-center">
                 <Paragraph className="mt-4" textColor="text-gray-200">
-                  Join us for the AsyncAPI Conference, bringing the latest in
-                  AsyncAPI technology to locations worldwide!
+                  {f.header_text_2 ?? 'Join us for the AsyncAPI Conference, bringing the latest in AsyncAPI technology to locations worldwide!'}
                 </Paragraph>
               </div>
               <div className="mt-14 relative flex items-center justify-center gap-4 flex-wrap">
@@ -43,7 +45,7 @@ function Header(): JSX.Element {
                   <Button
                     type="button"
                     className="w-64"
-                    text="Register Now"
+                    text={f.header_button_text_1 ?? 'Register Now'}
                   />
                 </Link>
                 <SubmitTalkDropdown />

@@ -9,6 +9,7 @@ import StepTwo from './Registration/stepTwo';
 import StepThree from './Registration/stepThree';
 import StepFourRegistration from './Registration/stepFour';
 import { CfpForm } from '../../types/types';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../lib/vunora';
 
 type Field = {
   title: string;
@@ -16,14 +17,16 @@ type Field = {
   icon: string;
 };
 
-const fields: Field[] = [
+
+export default function Registration2026(): JSX.Element {
+  const { data: cmsPage } = fetchPageClient('register-2026', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
+  const fields: Field[] = [
   { title: 'Personal Info', description: 'Your details', icon: '' },
   { title: 'Event Details', description: 'Event & ticket info', icon: '' },
   { title: 'Consents & Notes', description: 'Permissions and notes', icon: '' },
   { title: 'Review & Submit', description: 'Confirm and submit', icon: '' },
 ];
-
-export default function Registration2026(): JSX.Element {
   const [step, setStep] = useState<number>(1);
   const confetiRef = useRef<HTMLDivElement>(null);
   const stepHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -61,13 +64,13 @@ export default function Registration2026(): JSX.Element {
         role="status"
         aria-live="polite"
       >
-        <h1 className="text-2xl text-white font-bold">Registration submitted successfully</h1>
+        <h1 className="text-2xl text-white font-bold">{f.field_registration2026_heading_1 ?? 'Registration submitted successfully'}</h1>
         <div aria-hidden="true">
           <Confetti numberOfPieces={50} width={width} height={height} tweenDuration={40} />
         </div>
         <Link href="/" className='flex items-center justify-center w-full'>
           <Button type="button">
-            Back to Conference {new Date().getFullYear()}
+            {f.field_registration2026_button_label_1 ?? 'Back to Conference'} {new Date().getFullYear()}
           </Button>
         </Link>
       </div>
@@ -75,11 +78,11 @@ export default function Registration2026(): JSX.Element {
 
   return (
     <div className="p-4" id="registration-2026" ref={confetiRef}>
-      <h1 className="text-white font-bold text-5xl lg:text-3xl">Conference 2026 Registration</h1>
-      <p className="text-dark-500 text-lg">Please provide your details to register for the event.</p>
+      <h1 className="text-white font-bold text-5xl lg:text-3xl">{f.field_registration2026_heading_2 ?? 'Conference 2026 Registration'}</h1>
+      <p className="text-dark-500 text-lg">{f.field_registration2026_para_1 ?? 'Please provide your details to register for the event.'}</p>
       <div className="mt-2 border-b border-charcoal" />
       <div className="flex lg:flex-col">
-        <nav className="lg:hidden border-r w-120 border-charcoal" aria-label="Registration progress">
+        <nav className="lg:hidden border-r w-120 border-charcoal" aria-label={f.field_registration2026_nav_aria_label_1 ?? 'Registration progress'}>
           <ol className="list-none">
             {fields.map((field, i) => {
               return (

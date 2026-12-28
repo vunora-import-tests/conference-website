@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import '../styles/globals.css';
 import ClientLayout from './client-layout';
+import { VunoraSiteCode } from './vunora-site-code';
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -21,7 +22,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body suppressHydrationWarning>
+        <VunoraSiteCode slot="head" />
         <ClientLayout>{children}</ClientLayout>
+        <VunoraSiteCode slot="body-end" />
       </body>
     </html>
   );

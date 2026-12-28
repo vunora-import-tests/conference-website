@@ -3,10 +3,13 @@
 import React, { FormEvent, useState } from 'react';
 import Button from '../../Buttons/button';
 import { CfpStepProps } from '../../../types/types';
+import { fetchPageClient, useFields, readVunoraVisitorId } from '../../../lib/vunora';
 
 type ApiResponse = { success?: boolean; error?: string };
 
 function StepFourRegistration({ setStep, setForm, data }: CfpStepProps) {
+  const { data: cmsPage } = fetchPageClient('register-2026', { visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [disabled, setDisabled] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
@@ -53,10 +56,10 @@ function StepFourRegistration({ setStep, setForm, data }: CfpStepProps) {
 
   return (
     <form onSubmit={(e) => onSubmit(e)} aria-busy={submitting}>
-      <h1 id="step-four-heading" className="text-white font-bold text-4xl lg:text-3xl">Review & Submit</h1>
-      <p className="text-dark-600 border-b border-dark-700 pb-2 mb-2">Review your details and submit your registration.</p>
+      <h1 id="step-four-heading" className="text-white font-bold text-4xl lg:text-3xl">{f.step_four_heading_1 ?? 'Review & Submit'}</h1>
+      <p className="text-dark-600 border-b border-dark-700 pb-2 mb-2">{f.step_four_para_1 ?? 'Review your details and submit your registration.'}</p>
       <div role="group" aria-labelledby="step-four-heading">
-        <label htmlFor="notes" className="text-dark-600 text-lg">Notes</label>
+        <label htmlFor="notes" className="text-dark-600 text-lg">{f.step_four_text_1 ?? 'Notes'}</label>
         <textarea
           id="notes"
           className="mt-3 w-full p-4 rounded-md focus:outline-none focus:ring-2 focus:ring-pink-500 focus:ring-offset-2 focus:ring-offset-gray-900 border border-pink-500"
@@ -65,7 +68,7 @@ function StepFourRegistration({ setStep, setForm, data }: CfpStepProps) {
         />
 
         <div className="text-dark-400 mt-4">
-          By clicking submit, you confirm the information is correct.
+          {f.step_four_text_2 ?? 'By clicking submit, you confirm the information is correct.'}
         </div>
         <div className="flex items-center space-x-2 w-full">
           <Button
@@ -74,7 +77,7 @@ function StepFourRegistration({ setStep, setForm, data }: CfpStepProps) {
             onClick={() => !disabled && setStep(null, 3)}
             className='flex-1'
           >
-            Back
+            {f.step_four_button_label_2 ?? 'Back'}
           </Button>
 
           <Button
