@@ -47,7 +47,7 @@ export default function HeroSection({
             className="text-7xl text-white font-extrabold lg:text-6xl sm:text-4xl"
             level="h1"
           >
-            {f.hero_section_text_3 ?? 'Through Shared Work'}
+            {f.hero_section_text_3 ?? 'Through Open Standards'}
           </Heading>
         </motion.div>
         <motion.div variants={itemVariants}>
