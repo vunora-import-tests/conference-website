@@ -47,7 +47,7 @@ export default function HeroSection({
             className="text-7xl text-white font-extrabold lg:text-6xl sm:text-4xl"
             level="h1"
           >
-            {f.hero_section_text_3 ?? 'Through Open Standards'}
+            {f.hero_section_text_3 ?? 'Through Open Collaboration'}
           </Heading>
         </motion.div>
         <motion.div variants={itemVariants}>
@@ -55,7 +55,7 @@ export default function HeroSection({
             className="mt-4 w-full max-w-content-xs sm:max-w-full"
             textColor="text-gray-300"
           >
-            {f.hero_section_text_4 ?? 'Meet the AsyncAPI community at local and virtual meetups.'}
+            {f.hero_section_text_4 ?? 'Connect with the AsyncAPI community through local and virtual meetups.'}
           </Paragraph>
         </motion.div>
         <motion.div variants={itemVariants}>
@@ -65,7 +65,7 @@ export default function HeroSection({
               type="button"
             >
               <div className="flex items-center justify-center">
-                {f.hero_section_text_5 ?? 'See all meetups'}
+                {f.hero_section_text_5 ?? 'Find a Meetup Near You'}
               </div>
             </Button>
           </Link>
