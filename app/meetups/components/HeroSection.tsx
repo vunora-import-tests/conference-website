@@ -65,7 +65,7 @@ export default function HeroSection({
               type="button"
             >
               <div className="flex items-center justify-center">
-                {f.hero_section_text_5 ?? 'Find a Meetup Near You'}
+                {f.hero_section_text_5 ?? 'See all meetups'}
               </div>
             </Button>
           </Link>
